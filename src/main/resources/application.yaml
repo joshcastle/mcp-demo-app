@@ -1,0 +1,12 @@
+spring:
+    application:
+        name: the_tool_forge_demo_mcp_server
+    ai:
+        mcp:
+            server:
+                name: the_tool_forge
+                version: 1.0.0
+                protocol: STATELESS
+                capabilities:
+                    prompt: false
+                    resource: true
