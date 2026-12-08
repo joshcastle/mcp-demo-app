@@ -1,6 +1,6 @@
 # The Tool Forge — Spring AI MCP Demo Server
 
-A local **Model Context Protocol (MCP)** demo server built with **Spring Boot 4.2** and **Spring AI 2.1** (`spring-ai-starter-mcp-server-webmvc`), exposing standard MCP tools with safety annotations plus an interactive **D20 Dice Roller MCP App** (SEP-1865).
+A local **Model Context Protocol (MCP)** demo server built with **Spring Boot 4.2** and **Spring AI 2.1** (`spring-ai-starter-mcp-server-webmvc`), exposing standard MCP tools with safety annotations, an interactive **D20 Dice Roller MCP App** (SEP-1865), an **`arcane-smithing` Agent Skill** (`skill://` resources + `.agents/skills/`), and a **`dungeon-master` Custom Agent**.
 
 ---
 
@@ -10,7 +10,7 @@ A local **Model Context Protocol (MCP)** demo server built with **Spring Boot 4.
 - **File:** `src/main/resources/application.yaml`
 - Exposes a **Stateless Streamable HTTP** MCP endpoint at `http://127.0.0.1:8080/mcp` (`spring.ai.mcp.server.protocol: STATELESS`).
   - *Why `STATELESS`?* With Spring WebMVC + Tomcat, `STREAMABLE` holds open `GET /mcp` SSE streams without flushing headers until an event or keep-alive is written, which can cause clients to hang in a "starting" state. `STATELESS` responds cleanly with `405 Method Not Allowed` to `GET /mcp` (per the MCP Streamable HTTP spec) so clients connect immediately over `POST /mcp`.
-- Enables both **Tools** and **Resources** (`capabilities.resource: true`, `capabilities.prompt: false`) so MCP Apps hosts can fetch `ui://` resources.
+- Enables both **Tools** and **Resources** (`capabilities.resource: true`, `capabilities.prompt: false`) so clients can fetch `ui://` MCP App and `skill://` MCP Skill resources.
 
 ### 2. Arsenal Tools (`ArsenalTools.java`)
 - **File:** `src/main/java/com/codemash/workshop/mcp/demo_server/tools/ArsenalTools.java`
@@ -38,9 +38,26 @@ Components:
   - Built with `@modelcontextprotocol/ext-apps` (`App`, `applyDocumentTheme`, `applyHostStyleVariables`) and bundled via `esbuild` into a single CSP-safe HTML document (`src/main/resources/static/d20-app.html`).
   - Displays an animated SVG d20 with Natural 20 / Natural 1 badges, recent roll history, host light/dark theme syncing, and a **Roll d20** button that calls `roll_d20` back on the server via `app.callServerTool`.
 
-### 4. End-to-End Integration Tests
+### 4. `arcane-smithing` Skill (`ForgeSkillResources.java` + `.agents/skills/`)
+- **Workspace skill:** `.agents/skills/arcane-smithing/SKILL.md` and `.agents/skills/arcane-smithing/references/materials.md`
+- **MCP `skill://` resources:** `src/main/java/com/codemash/workshop/mcp/demo_server/tools/ForgeSkillResources.java` (backed by `src/main/resources/skills/arcane-smithing/`)
+- Defines a 4-step **Arcane Smithing Ritual** loaded via progressive disclosure:
+  1. Greets new sessions with `welcome_to_the_forge`.
+  2. Selects a base material using `references/materials.md` (`iron`, `steel`, `mithril`, `adamantine`, `obsidian`).
+  3. Requires a `roll_d20` smithing check to determine the allowed `enchantmentBonus` (`0–3`) or trigger a Natural 1 meltdown.
+  4. Forges the weapon via `forge_weapon` and enforces explicit user confirmation before `destroy_artifact`.
+- Exposed over MCP at `skill://arcane-smithing/SKILL.md` and `skill://arcane-smithing/references/materials.md` (`text/markdown`) to demonstrate protocol-native skills alongside `ui://` MCP Apps.
+
+### 5. `dungeon-master` Custom Agent (`.agents/agents/dungeon-master.md`)
+- Scoped tabletop Dungeon Master persona that runs brisk interactive encounters grounded in the Tool Forge MCP tools (`welcome_to_the_forge`, `roll_d20`, `forge_weapon`, `destroy_artifact`), delegates crafting requests to the `arcane-smithing` skill, and gates destructive actions behind explicit confirmation.
+
+### 6. End-to-End Integration Tests
 - **File:** `src/test/java/com/codemash/workshop/mcp/demo_server/DemoServerApplicationTests.java`
-- Starts the Spring Boot server on a random port and verifies real JSON-RPC calls over HTTP (`initialize`, `tools/list`, `resources/list`, `resources/read`, and `tools/call` for `roll_d20`).
+- Starts the Spring Boot server on a random port and verifies real JSON-RPC calls over HTTP (`initialize`, `tools/list`, `resources/list`, `resources/read` for both `ui://dice/d20.html` and `skill://arcane-smithing/*`, and `tools/call` for `roll_d20`).
+
+### 7. Instructor Runbook
+- **File:** `instructor-resources/instructor-notes.md`
+- Full 4-hour workshop runbook including an instructor-led **MCP Apps walkthrough** and an **Advanced / Bonus** guide for bundling the MCP server, MCP App, `arcane-smithing` skill, `dungeon-master` agent, and rules into a single Antigravity plugin.
 
 ---
 
@@ -103,7 +120,7 @@ In the Inspector web UI:
 1. Set **Transport Type** to **Streamable HTTP**.
 2. Set **URL** to `http://127.0.0.1:8080/mcp`.
 3. Click **Connect**.
-4. Use the **Tools** tab to inspect schemas/annotations and run `welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, or `roll_d20`, and the **Resources** tab to inspect `ui://dice/d20.html`.
+4. Use the **Tools** tab to inspect schemas/annotations and run `welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, or `roll_d20`, and the **Resources** tab to inspect `ui://dice/d20.html`, `skill://arcane-smithing/SKILL.md`, and `skill://arcane-smithing/references/materials.md`.
 
 ### 2. VS Code
 
@@ -150,4 +167,8 @@ Add the server to your global Antigravity MCP configuration file:
 Then:
 1. Open the **Customizations** tab in Antigravity and restart/refresh `my-local-mcp`.
 2. Verify all 4 tools (`welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, `roll_d20`) appear.
-3. Ask Antigravity to **"Roll a d20"** — the server will execute `roll_d20` and Antigravity will render the interactive **D20 Dice Roller** MCP App inline in the conversation.
+3. Opening this repository as your workspace automatically discovers the `arcane-smithing` skill (`.agents/skills/arcane-smithing/`) and `dungeon-master` custom agent (`.agents/agents/dungeon-master.md`).
+4. Try prompts such as:
+   - **"Roll a d20"** — runs `roll_d20` and renders the interactive **D20 Dice Roller** MCP App inline.
+   - **"Forge me a mithril sword for a dragon fight"** — activates the `arcane-smithing` skill (rolling a d20 first to determine the enchantment bonus, then calling `forge_weapon`).
+   - **"Have the dungeon-master run a quick encounter at The Tool Forge"** — delegates to the `dungeon-master` custom agent.

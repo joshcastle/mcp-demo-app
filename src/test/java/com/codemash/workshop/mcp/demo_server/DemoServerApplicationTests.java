@@ -49,6 +49,8 @@ class DemoServerApplicationTests {
 			""");
 		assertThat(resourcesList).contains("\"uri\":\"ui://dice/d20.html\"");
 		assertThat(resourcesList).contains("\"mimeType\":\"text/html;profile=mcp-app\"");
+		assertThat(resourcesList).contains("\"uri\":\"skill://arcane-smithing/SKILL.md\"");
+		assertThat(resourcesList).contains("\"uri\":\"skill://arcane-smithing/references/materials.md\"");
 
 		String resourceRead = mcpPost("""
 			{"jsonrpc":"2.0","id":4,"method":"resources/read","params":{"uri":"ui://dice/d20.html"}}
@@ -56,8 +58,19 @@ class DemoServerApplicationTests {
 		assertThat(resourceRead).contains("\"mimeType\":\"text/html;profile=mcp-app\"");
 		assertThat(resourceRead).contains("D20 Dice Roller");
 
+		String skillRead = mcpPost("""
+			{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"skill://arcane-smithing/SKILL.md"}}
+			""");
+		assertThat(skillRead).contains("\"mimeType\":\"text/markdown\"");
+		assertThat(skillRead).contains("Arcane Smithing Ritual");
+
+		String materialsRead = mcpPost("""
+			{"jsonrpc":"2.0","id":6,"method":"resources/read","params":{"uri":"skill://arcane-smithing/references/materials.md"}}
+			""");
+		assertThat(materialsRead).contains("mithril");
+
 		String rollCall = mcpPost("""
-			{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"roll_d20","arguments":{}}}
+			{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"roll_d20","arguments":{}}}
 			""");
 		assertThat(rollCall).contains("Rolled a d20:");
 		assertThat(rollCall).contains("\"structuredContent\"");

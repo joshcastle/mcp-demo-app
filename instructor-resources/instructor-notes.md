@@ -314,5 +314,118 @@ Tie the full workshop together with a unified architecture view:
 - **Recap the 3 Core Habits:**
   1. **Inspect before trusting** (always audit handshakes and schemas with MCP Inspector).
   2. **Annotate & gate destructive actions** (use metadata hints, registries, gateways, and runtime policy controls).
-  3. **Steer agents explicitly** (pair MCP servers with instruction files and scoped custom agents).
+  3. **Steer agents explicitly** (pair MCP servers with instruction files, skills, and scoped custom agents).
 - Share the final GitHub repository URL with all solved branches (`step-1-start` through `step-4-steering`).
+
+---
+
+## Advanced / Bonus Section: Bundling Everything into a Plugin
+
+> **Delivery Note:** Use this section if you finish early, during Q&A, or as a take-home reference for teams asking *"How do I distribute our MCP server, MCP App, skills, and custom agents to 200 developers without making everyone hand-edit 4 different config files?"*
+
+### Why Bundle into a Plugin?
+Throughout the workshop we built four distinct customization layers that each play a different role in `demo_server`:
+
+| Layer | File(s) in This Repo | Responsibility |
+| :--- | :--- | :--- |
+| **MCP Tools** | `ArsenalTools.java`, `DiceAppTools.java` | Executable actions (`welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, `roll_d20`) with safety annotations. |
+| **MCP App (`ui://`)** | `DiceAppTools.java` + `static/d20-app.html` | Sandboxed interactive UI bound to `roll_d20` (`text/html;profile=mcp-app`). |
+| **Agent Skill (`arcane-smithing`)** | `.agents/skills/arcane-smithing/SKILL.md` + `references/materials.md` *(also exposed via `ForgeSkillResources.java` at `skill://arcane-smithing/SKILL.md`)* | Multi-step crafting ritual and roll-to-enchantment rules loaded via **progressive disclosure**. |
+| **Custom Agent (`dungeon-master`)** | `.agents/agents/dungeon-master.md` *(for VS Code: `.github/agents/dungeon-master.agent.md`)* | Tabletop DM persona that paces encounters, delegates crafting to `arcane-smithing`, and grounds every roll in `roll_d20`. |
+
+Shipping these as loose files forces every developer to manually wire `mcp_config.json`, copy skills, drop in agent personas, and maintain rules separately. A **Plugin** packages all of them into a single namespaced directory that installs, enables, disables, and upgrades as **one atomic unit**.
+
+### Target Plugin Directory Layout
+Place the bundle under `~/.gemini/config/plugins/the-tool-forge/` (global, auto-discovered) or `.agents/plugins/the-tool-forge/` (checked into a team repo):
+
+```text
+the-tool-forge/
+├── plugin.json                        # Required manifest
+├── mcp_config.json                    # MCP server definition (HTTP or bundled STDIO JAR)
+├── assets/
+│   └── logo.svg                       # Optional square icon (>= 128x128)
+├── skills/
+│   └── arcane-smithing/
+│       ├── SKILL.md                   # Procedural smithing ritual
+│       └── references/
+│           └── materials.md           # Progressive-disclosure reference table
+├── agents/
+│   └── dungeon-master.md              # Scoped Dungeon Master persona
+└── rules/
+    └── AGENTS.md                      # Always-on guardrails active while plugin is enabled
+```
+
+*(If you also add lifecycle hooks, place `hooks.json` directly at the plugin root.)*
+
+### 1. Plugin Manifest (`plugin.json`)
+```json
+{
+  "name": "the-tool-forge",
+  "displayName": "The Tool Forge",
+  "description": "Forge weapons, roll interactive d20 checks, and run tabletop smithing encounters with the Tool Forge MCP server, Arcane Smithing skill, and Dungeon Master agent.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Forge me a mithril sword for a dragon fight",
+    "Roll a d20 to test my luck at the Forge",
+    "Act as Dungeon Master and start a quick encounter at The Tool Forge"
+  ]
+}
+```
+- Keep `name` lowercase kebab-case and globally unique (duplicate plugin names collide and the later one is dropped).
+- Only use documented top-level fields; unknown fields are silently ignored.
+
+### 2. Bundled MCP Server Config (`mcp_config.json`)
+Choose **Streamable HTTP** (when pointing at a shared or locally running Spring Boot service) or **self-contained STDIO** (when shipping the compiled JAR right inside `bin/` using `${PLUGIN_ROOT}` and `${PLUGIN_DATA}`):
+
+**Option A — Streamable HTTP (matches this workshop's `demo_server`):**
+```json
+{
+  "mcpServers": {
+    "the-tool-forge-mcp": {
+      "url": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}
+```
+
+**Option B — Self-Contained Local STDIO JAR (zero manual server startup for end users):**
+```json
+{
+  "mcpServers": {
+    "the-tool-forge-mcp": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "${PLUGIN_ROOT}/bin/demo_server-0.0.1-SNAPSHOT.jar",
+        "--spring.ai.mcp.server.stdio=true",
+        "--spring.main.banner-mode=off",
+        "--logging.pattern.console="
+      ],
+      "env": {
+        "FORGE_DATA_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}
+```
+
+### 3. Always-On Plugin Rules (`rules/AGENTS.md`)
+Plain markdown (no frontmatter required) that activates whenever the plugin is turned on:
+
+```markdown
+# The Tool Forge Rules
+- Never invent or estimate d20 rolls in prose; always invoke `roll_d20`.
+- Follow the `arcane-smithing` skill whenever a user asks to forge, enchant, or reforge gear.
+- Never invoke `destroy_artifact` without stating the exact `artifactId`, explaining irreversibility, and receiving explicit user confirmation.
+```
+
+### 4. Protocol-Native MCP Skills (`skill://`) vs. Plugin-Bundled Skills
+Point out the two complementary ways skills travel with an MCP server:
+- **Protocol-native (`skill://` / SEP-2640):** `ForgeSkillResources.java` serves `skill://arcane-smithing/SKILL.md` and `skill://arcane-smithing/references/materials.md` directly over MCP's `resources` primitive—mirroring how `ui://dice/d20.html` ships an MCP App UI. Show both `ui://` and `skill://` side by side in MCP Inspector's **Resources** tab!
+- **Plugin-bundled (`skills/`):** Packaging the same `SKILL.md` inside a plugin's `skills/` directory guarantees immediate discovery, progressive disclosure, and single-switch lifecycle control in Antigravity today—even across hosts that haven't yet implemented `skills/list`.
+
+### Key Operational Notes for Teams
+- **Lifecycle coupling:** Moving an MCP server out of a user's global `mcp_config.json` and into a plugin ties its lifecycle to the plugin—toggling the plugin off in the **Customizations** page cleanly disables the MCP server, its tools/app, the `arcane-smithing` skill, the `dungeon-master` agent, and the `rules/AGENTS.md` policy all at once.
+- **Avoid name collisions:** Prefix plugin MCP server names (e.g., `the-tool-forge-mcp` instead of `local-mcp`) so they don't collide with other installed plugins or user configs.
+- **Zero-config discovery:** Dropping a valid plugin directory into `~/.gemini/config/plugins/` (or `.agents/plugins/`) is picked up automatically without manual registration; restart the plugin's MCP server from the **Customizations** page whenever you rebuild the JAR or HTML bundle.
