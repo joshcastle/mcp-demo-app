@@ -233,9 +233,72 @@ Have attendees create an instruction rule file:
 
 ---
 
-## Module 5: The Full Arsenal & Wrap-Up (3:30 – 4:00 | 30 Mins)
+## Module 5: MCP Apps Demo, Full Arsenal & Wrap-Up (3:30 – 4:00 | 30 Mins)
 
-### 5.1 How AI Customizations Complement Each Other (15 mins)
+### 5.1 Instructor Demo Walkthrough: MCP Apps (Interactive Tool UIs) (12 mins)
+> **Delivery Note:** Treat this as an **instructor-led live demo and code walkthrough** rather than a hands-on student lab. Walk through `DiceAppTools.java`, `application.yaml`, and `ui/src/main.ts` together so attendees understand how the pieces fit without getting bogged down in frontend tooling during class.
+
+**Framing:** So far, every tool has returned plain text that the LLM paraphrases. **MCP Apps** (SEP-1865) let an MCP server ship a lightweight, sandboxed interactive HTML UI alongside a tool—rendered inline inside the chat host—while still degrading gracefully to plain text in hosts that don't support UIs.
+
+#### The 3 Building Blocks of an MCP App
+Walk through how **Tool + Resource + App Capability** link together in `demo_server`:
+
+1. **The Tool (`@McpTool` + `_meta.ui.resourceUri` + Dual Output):**
+   - `roll_d20` in `DiceAppTools.java` is still a normal MCP tool that the model discovers and calls.
+   - A `MetaProvider` attaches `_meta.ui.resourceUri = "ui://dice/d20.html"` (plus legacy `"ui/resourceUri"`), telling MCP Apps-capable hosts which UI to render when this tool executes.
+   - The method returns a `CallToolResult` with **both**:
+     - `content` — plain text for the LLM and non-UI hosts (e.g., `"Rolled a d20: 20 (Natural 20!)"`).
+     - `structuredContent` — structured JSON (`{ "roll": 20, "sides": 20, "critical": "success" }`) consumed directly by the UI.
+2. **The UI Resource (`@McpResource` + `ui://` URI + `resources` Capability):**
+   - `getD20AppHtml()` exposes `ui://dice/d20.html` with MIME type `text/html;profile=mcp-app` and optional UI metadata (`_meta.ui.prefersBorder = false`).
+   - **Callback to Module 2:** Point out that we previously set `capabilities.resource: false` when we only needed tools. Serving an MCP App requires flipping `spring.ai.mcp.server.capabilities.resource: true` in `application.yaml` so the host knows it can call `resources/read`.
+   - The HTML (`src/main/resources/static/d20-app.html`) is bundled into a **single self-contained file** (via `esbuild` from `ui/`) because the host enforces a strict default CSP (`default-src 'none'`) that blocks external scripts, stylesheets, and direct `fetch` calls.
+3. **The App Capability & Host Bridge (`@modelcontextprotocol/ext-apps`):**
+   - Inside the sandboxed iframe, the bundled app uses the `@modelcontextprotocol/ext-apps` SDK (`new App(...)`, `await app.connect()`) instead of hand-rolled `postMessage`.
+   - **Host → App:** During `ui/initialize`, the host shares capabilities and host context (light/dark `theme` and CSS variables via `applyDocumentTheme` / `applyHostStyleVariables`) and delivers tool lifecycle events (`ontoolinput`, `ontoolresult`, `ontoolcancelled`, `onhostcontextchanged`).
+   - **App → Host → Server:** When the host advertises the `serverTools` app capability, clicking **Roll d20** inside the UI calls `app.callServerTool({ name: 'roll_d20', arguments: {} })`. The **host** proxies that call back to the MCP server—the iframe never needs network access or server credentials.
+   - *(Optional mention)* Hosts can also grant additional app capabilities depending on surface (`sendMessage`, `updateModelContext`, `openLink`), and servers can mark helper tools with `_meta.ui.visibility: ["app"]` so only the UI—not the LLM—can invoke them.
+
+#### How It All Comes Together (End-to-End Flow)
+Trace this sequence on screen as you run the demo:
+
+```text
+User ("Roll a d20")
+  │
+  ▼
+1. Host discovers `roll_d20` (sees `_meta.ui.resourceUri: "ui://dice/d20.html"`)
+   and confirms server advertises the `resources` capability.
+  │
+  ▼
+2. Model invokes `tools/call` ("roll_d20")
+   ──► Server returns `content` (text for LLM) + `structuredContent` (JSON for UI).
+  │
+  ▼
+3. Host invokes `resources/read` ("ui://dice/d20.html")
+   ──► Server returns self-contained HTML (`text/html;profile=mcp-app`).
+  │
+  ▼
+4. Host mounts HTML in an isolated iframe
+   ──► App runs `app.connect()` (`ui/initialize`)
+   ──► Host applies theme + pushes `ontoolresult` (`structuredContent`) → die renders!
+  │
+  ▼
+5. User clicks "Roll d20" inside the iframe
+   ──► App calls `app.callServerTool("roll_d20")` over `postMessage`
+   ──► Host proxies `tools/call` to Spring Boot → new roll renders (0 LLM tokens!).
+```
+
+#### Live Demo Script (5 mins)
+1. **Audit in MCP Inspector first:** Connect to `http://127.0.0.1:8080/mcp` and show:
+   - `tools/list` → highlight `_meta.ui.resourceUri` on `roll_d20`.
+   - `resources/list` & `resources/read` → show `ui://dice/d20.html` returning `text/html;profile=mcp-app`.
+   - `tools/call` → show both `content` and `structuredContent` in the JSON response.
+2. **Run in Antigravity (or another MCP Apps host):** Prompt *"Roll a d20"*.
+   - Point out the inline interactive D20 card rendering directly in the conversation.
+   - Click **Roll d20** inside the card several times—emphasize that each click invokes the Java server deterministically through the host bridge with **zero additional LLM round-trips**.
+3. **Tie Back to Module 3 (Security):** Highlight why MCP Apps are safe by design: isolated iframe origin, default-deny CSP (`default-src 'none'`), and host-mediated `callServerTool` so the browser UI never holds API keys or opens raw sockets.
+
+### 5.2 How AI Customizations Complement Each Other (10 mins)
 Tie the full workshop together with a unified architecture view:
 
 | Customization Layer | Role in the Stack | Adventure Analogy |
@@ -245,8 +308,9 @@ Tie the full workshop together with a unified architecture view:
 | **Custom Agents / Skills** | Scoped personas & multi-step workflows | Specialized Class Roles (Cleric vs. Rogue) |
 | **RAG / MCP Resources** | Read-only domain knowledge & live state | Lore Scrolls & Maps |
 | **MCP Tools** | Authenticated actions & side effects | Weapons & Spells |
+| **MCP Apps** | Sandboxed interactive UIs bound to tools & `ui://` resources | Enchanted Scrying Glass / Tactical HUD |
 
-### 5.2 Final Q&A & Takeaways (15 mins)
+### 5.3 Final Q&A & Takeaways (8 mins)
 - **Recap the 3 Core Habits:**
   1. **Inspect before trusting** (always audit handshakes and schemas with MCP Inspector).
   2. **Annotate & gate destructive actions** (use metadata hints, registries, gateways, and runtime policy controls).
