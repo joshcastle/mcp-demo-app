@@ -1,0 +1,254 @@
+# Instructor Runbook: Forge Your Own AI Arsenal (4-Hour Pre-Compiler)
+
+**Session Title:** Forge Your Own AI Arsenal: Building, Testing, and Wielding Custom MCP Servers  
+**Target Audience:** Intermediate Developers (Java 21+, Node 20+; VS Code recommended, other IDEs welcome; MCP-capable agent host optional for Module 4)  
+**Total Runtime:** 240 Minutes (Includes 15-min break + 15-min buffer)  
+
+---
+
+## Instructor Pre-Class Checklist (30 Mins Before Doors Open)
+
+- [ ] **Offline Fallbacks:** Verify venue Wi-Fi throughput. Keep a local USB drive or local Git bundle on hand with the starter repository and pre-cached `.m2` Maven dependencies in case conference Wi-Fi throttles.
+- [ ] **Pre-Cache Inspector:** Run `npx -y @modelcontextprotocol/inspector` once before class so the package is cached locally and launches instantaneously during live demos.
+- [ ] **Decide the Starting Point:** Decide whether attendees will generate the project themselves or receive a pre-configured repository to check out. If providing a repository, include the generated project and the `step-1-start` through `step-4-steering` branches.
+- [ ] **Display Readability:** Set terminal font size to **18pt+** (high-contrast theme) and browser/Inspector zoom to **150%**.
+- [ ] **Clean Terminal Layout:** Open 3 labeled terminal tabs:
+  1. `Inspector` — For running `npx @modelcontextprotocol/inspector`
+  2. `Server` — For running `./mvnw spring-boot:run`
+  3. `Workspace` — For Git branch checkouts (`step-1` through `step-4`) and inspecting configuration files
+
+---
+
+## Module 1: The Protocol & Handshake (0:00 – 0:35 | 35 Mins)
+
+### 1.1 Opening & Framing (10 mins)
+- **Key Metaphor:** MCP is **USB-C for AI Agents**—decoupling the intelligence host from external tools and data so engineering teams stop writing brittle $M \times N$ custom adapters.
+- **Where MCP Fits in AI Customizations:** Briefly contrast:
+  - **Context** (MCP Resources / RAG)
+  - **Capabilities** (MCP Tools)
+  - **Workflows** (MCP Prompts / Skills)
+  - **Behavioral Steering** (Instruction files / Custom Agents)
+
+### 1.2 Guided Walkthrough: The MCP Inspector (25 mins)
+Have attendees open their terminals and run the official MCP Inspector against a reference server to observe the wire protocol before writing any Java code.
+
+**Command for Attendees:**
+```bash
+npx @modelcontextprotocol/inspector npx -y @modelcontextprotocol/server-everything
+```
+
+**What to Highlight Live on Screen:**
+1. **The Handshake (`initialize` -> `notifications/initialized`):** Point out protocol version negotiation and capability exchange in the Inspector's JSON-RPC history/console pane.
+2. **Core Primitives:**
+   - **Tools:** Executable actions with auto-generated JSON Schemas.
+   - **Resources:** URI-addressed read-only context (`file://`, `system://`).
+   - **Prompts:** Server-defined prompt templates with runtime arguments.
+3. **Deterministic Execution:** Invoke a tool directly in the Inspector UI. Emphasize that **zero LLM tokens** are spent here—this is pure deterministic JSON-RPC testing.
+
+---
+
+## Module 2: Forging a Spring AI MCP Server (0:35 – 1:30 | 55 Mins)
+
+### 2.1 Repo Setup & Architecture Tour (15 mins)
+- Either have attendees clone your GitHub template repository (`git checkout step-1-start`) or generate the project in VS Code:
+  1. Install the **Java Extension Pack** and **Spring Boot Extension Pack**.
+  2. Open the command palette with `Ctrl+Shift+P` and run **Spring Initializr: Generate a Maven Project**.
+  3. Select Maven version **4.2.0**, Java, group ID `com.codemash.workshop.mcp`, artifact ID `mcp-workshop`, name `MCP Workshop`, and the `demo_server` artifact.
+- Walk through `pom.xml`:
+  - `spring-ai-bom` (2.0+)
+  - `spring-ai-starter-mcp-server-webmvc` (for Streamable HTTP) vs. `spring-ai-starter-mcp-server` (for STDIO-only). We will use the webmvc variant for this workshop but we can still demonstrate STDIO locally.
+
+### 2.2 Transport Modes: STDIO vs. Streamable HTTP (10 mins)
+Review the architectural trade-offs before attendees write their first tool:
+
+| Feature | STDIO Transport | Streamable HTTP Transport |
+| :--- | :--- | :--- |
+| **Execution Model** | Spawned as a local child process by the Host | Standalone web service (`http://localhost:8080/mcp`) |
+| **Best For** | Local CLI tools, desktop hosts, single-user dev | Shared team services, remote microservices, gateways |
+| **Logging Gotcha** | **Must** disable Spring banner & console logging (`stdout` is reserved for JSON-RPC!) | Standard HTTP logging works normally |
+
+### 2.3 Hands-On Lab: Building & Interrogating Your First `@McpTool` (30 mins)
+**Instructor Prompt:** Have attendees create a service for the tools, starting with a no-parameter welcome tool using Spring AI's declarative `@McpTool` annotation. Build it with `mvn clean package`, then connect the generated JAR to the Inspector as a local STDIO server:
+
+```bash
+java -jar target/demo_mcp_server-0.0.1-SNAPSHOT.jar
+```
+
+In the Inspector, add the command above as the server command and inspect the generated tools, prompts, and resources. Emphasize that STDIO is a local process transport and that `stdout` must remain reserved for JSON-RPC.
+
+Next, convert the service to Streamable HTTP and add a parameterized forge tool:
+
+**Reference Implementation (`Checkpoint: step-2-solution`):**
+```java
+package com.example.arsenal.tools;
+
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ArsenalTools {
+
+    @McpTool(
+        name = "welcome_to_the_forge",
+        description = "Returns a welcome message from the forge."
+    )
+    public String welcomeToTheForge() {
+        return "Welcome to the forge!";
+    }
+
+    @McpTool(
+        name = "forge_weapon",
+        description = "Forges a custom weapon with specified material and enchantment level."
+    )
+    public String forgeWeapon(
+        @McpToolParam(description = "Base material (e.g., steel, mithril, adamantine)", required = true) String material,
+        @McpToolParam(description = "Enchantment bonus from 0 to 3", required = true) int bonus
+    ) {
+        return String.format("Forged a +%d %s blade ready for the party.", bonus, material);
+    }
+}
+```
+
+**`application.yml` (Streamable HTTP Mode):**
+```yaml
+server:
+  port: 8080
+
+spring:
+  ai:
+    mcp:
+      server:
+        name: arsenal-mcp-server
+        version: 1.0.0
+        protocol: STREAMABLE
+```
+
+**Verification Checkpoint:**
+1. Start the Spring Boot app: `./mvnw spring-boot:run`
+2. Connect the MCP Inspector using **Transport Type: Streamable HTTP** and URL `http://localhost:8080/mcp`.
+3. Click **List Tools**, verify the generated JSON schema for `forge_weapon`, and execute a test call.
+4. Point out that the Inspector should now be connected to the HTTP endpoint rather than the local JAR command.
+
+For the initial STDIO configuration, use:
+
+```yaml
+spring:
+  ai:
+    mcp:
+      server:
+        stdio: true
+```
+
+For the HTTP configuration, use `protocol: STREAMABLE`. After verifying the HTTP server, update the MCP server capabilities so prompts and resources are not broadcast when the exercise only needs tools; show the relevant `spring.ai.mcp.server` capability settings in `application.yml`.
+
+---
+
+## Break & Environment Catch-Up (1:30 – 1:45 | 15 Mins)
+
+- **Instructor Action:** Walk the room to help anyone stuck on JDK 21 version mismatches, port `8080` conflicts, or Maven dependency downloads. Remind anyone behind schedule that they can run `git checkout step-2-solution` to stay synced.
+
+---
+
+## Module 3: Security Wards, Metadata & Governance (1:45 – 2:35 | 50 Mins)
+
+### 3.1 Tool Annotations & Risk Metadata (15 mins)
+- Explain that LLMs treat tool descriptions as executable instructions, creating **tool poisoning** and **confused deputy** attack surfaces.
+- Show how MCP Tool Annotations communicate behavioral risk to client hosts:
+  - `readOnlyHint = true` — Signals no state mutation (safe for low-friction approval).
+  - `destructiveHint = true` — Signals state mutation or deletion; clients may use it to request confirmation or apply a blocking policy.
+  - `openWorldHint = true` — Signals interaction with external/unbounded systems (e.g., public internet or external APIs).
+  - `idempotentHint = true` — Signals that repeating the same call has no additional effect. Leave it unset for this exercise and discuss whether declaring it for `destroy_artifact` would make retries safer.
+
+**Code Exercise (`Checkpoint: step-3-annotations`):**
+Add a destructive tool with explicit safety annotations:
+```java
+@McpTool(
+    name = "destroy_artifact",
+    description = "Permanently destroys an artifact from the vault. Cannot be undone.",
+    annotations = @McpTool.McpAnnotations(
+        destructiveHint = true,
+        readOnlyHint = false,
+        openWorldHint = false
+    )
+)
+public String destroyArtifact(
+    @McpToolParam(description = "Name of the artifact to destroy", required = true) String artifactName
+) {
+    return String.format("Artifact '%s' has been permanently destroyed.", artifactName);
+}
+```
+
+After adding the destructive tool, refactor the previously created tools to add accurate annotations:
+- `welcome_to_the_forge`: `readOnlyHint = true`, `destructiveHint = false`, and `openWorldHint = false`.
+- `forge_weapon`: `readOnlyHint = false`, `destructiveHint = false`, and `openWorldHint = false`, since forging changes server state but is not destructive.
+
+Use this refactoring to explain the read-only and non-destructive cases alongside the destructive example. The annotations are advisory and untrusted: they do not replace server-side authorization or input validation, and they must stay accurate as tool behavior changes.
+
+### 3.2 Client Confirmation Flows & Governance Controls (35 mins)
+- **Client Behavior:** Show how MCP clients (VS Code, Cline, Desktop hosts) may inspect `destructiveHint` and pause execution to render an **Allow / Deny** confirmation prompt, or block the call, before invoking the tool. Do not present the hint as a guaranteed security control.
+- **Enterprise Scaling Challenges:** Discuss what happens when hundreds of developers install unvetted community MCP servers:
+  - **Managed Settings Files:** Locking down approved `mcp.json` / client configurations via MDM or enterprise policy so unapproved servers cannot be registered.
+  - **MCP Registries:** Internal curated catalogs of vetted, signed, and versioned MCP servers (preventing typosquatting and malicious package substitution).
+  - **MCP Gateways & Runtime Policy (e.g., Aurascape):**
+    - Centralizing authentication (OAuth 2.1 / token exchange) so developers never store raw API keys in local JSON configuration files.
+    - Inspecting **both** the user/model conversation intent and the outbound tool call in real time to block poisoned tool descriptions or unauthorized data exfiltration.
+
+---
+
+## Module 4: Arming Agents & Reliable Steering (2:35 – 3:30 | 55 Mins)
+
+### 4.1 Wiring the Server to an Agent Host (20 mins)
+- Have attendees configure their IDE agent (e.g., VS Code `.vscode/mcp.json` or Cline `cline_mcp_settings.json`) to connect to their running Streamable HTTP server.
+
+**Sample Client Configuration (`.vscode/mcp.json`):**
+```json
+{
+  "servers": {
+    "arsenal-mcp-server": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+
+- **Baseline Test:** Ask the agent an open-ended prompt (e.g., *"I need gear for a dragon fight"*). Observe whether the agent discovers and invokes `forge_weapon` or falls back to generic LLM prose.
+
+### 4.2 Increasing Invocation Likelihood with Instructions & Custom Agents (35 mins)
+- **The Problem:** Registering dozens of tools dilutes context windows and causes models to skip tools or pass malformed arguments.
+- **Solution 1: Repository Instruction Files** (`.github/copilot-instructions.md` or `.clinerules`):
+  - Explicitly mandate *when* the agent must prefer MCP tools over internal training knowledge.
+- **Solution 2: Custom Agent Definitions / Modes:**
+  - Create a scoped persona (e.g., `@Quartermaster` or `Quartermaster.agent.md`) restricted to only the specific MCP server tools required for that domain workflow.
+
+**Hands-On Exercise (`Checkpoint: step-4-steering`):**
+Have attendees create an instruction rule file:
+```markdown
+## Tool Usage Policy
+- Whenever the user asks to create, upgrade, or destroy equipment, you MUST invoke the `arsenal-mcp-server` tools rather than generating text descriptions.
+- Before calling `destroy_artifact`, summarize the artifact details and confirm user intent.
+```
+- Re-run the exact same prompt (*"I need gear for a dragon fight"*) and observe the improvement in deterministic tool selection.
+
+---
+
+## Module 5: The Full Arsenal & Wrap-Up (3:30 – 4:00 | 30 Mins)
+
+### 5.1 How AI Customizations Complement Each Other (15 mins)
+Tie the full workshop together with a unified architecture view:
+
+| Customization Layer | Role in the Stack | Adventure Analogy |
+| :--- | :--- | :--- |
+| **Base LLM** | General reasoning & language fluency | The Adventurer's innate stats |
+| **System / Instruction Files** | Behavioral guardrails & tool-selection rules | The Party's Rules of Engagement |
+| **Custom Agents / Skills** | Scoped personas & multi-step workflows | Specialized Class Roles (Cleric vs. Rogue) |
+| **RAG / MCP Resources** | Read-only domain knowledge & live state | Lore Scrolls & Maps |
+| **MCP Tools** | Authenticated actions & side effects | Weapons & Spells |
+
+### 5.2 Final Q&A & Takeaways (15 mins)
+- **Recap the 3 Core Habits:**
+  1. **Inspect before trusting** (always audit handshakes and schemas with MCP Inspector).
+  2. **Annotate & gate destructive actions** (use metadata hints, registries, gateways, and runtime policy controls).
+  3. **Steer agents explicitly** (pair MCP servers with instruction files and scoped custom agents).
+- Share the final GitHub repository URL with all solved branches (`step-1-start` through `step-4-steering`).
