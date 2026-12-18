@@ -3,6 +3,10 @@
 **Session:** *Forge Your Own AI Arsenal: Building, Testing, and Wielding Custom MCP Servers*  
 **Duration:** 4-Hour Hands-On Pre-Compiler Workshop
 
+**Please Note:** These instructions are very thorough to be helpful, do not be intimidated! You really just need a modern IDE ready for Java development with the ability to run a node package. An agent capable of adding an MCP Server is a bonus. 
+
+Read further to be walked through everything!
+
 > **Please complete this setup before arriving at the workshop** (at home or on hotel Wi-Fi). Conference Wi-Fi can throttle large Maven and npm downloads, and completing the pre-cache steps below ensures you can dive straight into building instead of waiting on downloads.
 
 ---
