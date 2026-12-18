@@ -34,3 +34,8 @@ build/
 
 ### MCP App UI ###
 ui/node_modules/
+
+### Slidev Presentation ###
+slides/node_modules/
+slides/dist/
+slides/.slidev/

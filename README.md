@@ -59,12 +59,17 @@ Components:
 - **File:** `instructor-resources/instructor-notes.md`
 - Full 4-hour workshop runbook including an instructor-led **MCP Apps walkthrough** and an **Advanced / Bonus** guide for bundling the MCP server, MCP App, `arcane-smithing` skill, `dungeon-master` agent, and rules into a single Antigravity plugin.
 
+### 8. Workshop Slide Deck (`slides/`)
+- **Files:** `slides/slides.md`, `slides/styles/index.css`, `slides/global-bottom.vue`, `slides/package.json`
+- A 31-slide **Slidev** presentation covering MCP fundamentals and every module in `instructor-resources/instructor-notes.md`, complete with Mermaid architecture/sequence diagrams, Shiki Magic Move code walkthroughs, and presenter notes.
+
 ---
 
 ## Prerequisites
 
 - **Java 21+** (project targets Java 21)
-- **Node.js 20+ & npm** *(only required if editing and rebuilding the `ui/` frontend)*
+- **Node.js 20+ & npm** *(for editing/rebuilding the `ui/` MCP App frontend)*
+- **Node.js 22.22+ & npm** *(for running, building, or exporting the `slides/` Slidev deck)*
 
 ---
 
@@ -172,3 +177,129 @@ Then:
    - **"Roll a d20"** — runs `roll_d20` and renders the interactive **D20 Dice Roller** MCP App inline.
    - **"Forge me a mithril sword for a dragon fight"** — activates the `arcane-smithing` skill (rolling a d20 first to determine the enchantment bonus, then calling `forge_weapon`).
    - **"Have the dungeon-master run a quick encounter at The Tool Forge"** — delegates to the `dungeon-master` custom agent.
+
+---
+
+## Workshop Slides (Slidev): Run, Generate & Host on GitHub Pages
+
+The workshop presentation lives in [`slides/`](slides/) (`slides/slides.md`). *(On Windows PowerShell where script execution policies block `npm.ps1`, use `npm.cmd` in place of `npm`.)*
+
+### 1. Run Locally (Interactive Dev Server)
+
+```bash
+# Install dependencies (first time)
+npm --prefix slides install
+
+# Start the live Slidev server and open the browser (default: http://localhost:3030)
+npm --prefix slides run dev
+
+# Or start without auto-opening a browser tab
+npm --prefix slides run serve
+```
+
+Useful local URLs while running:
+- **Slide Show:** `http://localhost:3030/`
+- **Presenter Mode** *(shows instructor notes & timer)*: `http://localhost:3030/presenter/` (or press `P`)
+- **Slide Overview:** `http://localhost:3030/overview/` (or press `O`)
+- **Browser Exporter:** `http://localhost:3030/export/`
+
+### 2. Generate Static Site & Export Artifacts
+
+Build the production Single-Page App (SPA) into `slides/dist/`:
+
+```bash
+# Standard static build (outputs slides/dist/)
+npm --prefix slides run build
+
+# Build for a GitHub Pages project subpath (e.g., /mcp-demo-app/)
+npm --prefix slides run build -- --base /mcp-demo-app/
+
+# Build and preview the generated SPA locally
+npm --prefix slides run build -- --serve
+```
+
+Export static copies for sharing or offline fallback:
+
+```bash
+# Single self-contained interactive HTML file (no Playwright required)
+npm --prefix slides run export -- --format html --output forge-mcp-slides.html
+
+# PDF or PowerPoint exports (requires playwright-chromium once: npm --prefix slides install -D playwright-chromium)
+npm --prefix slides run export                                  # PDF (slides/slides-export.pdf)
+npm --prefix slides run export -- --with-clicks                 # PDF with each click step
+npm --prefix slides run export -- --format pptx                 # Image-based PowerPoint
+npm --prefix slides run export -- --format pptx-editable        # Editable PowerPoint shapes
+```
+
+### 3. Host on GitHub Pages
+
+Because Slidev builds to a static SPA (including a `404.html` fallback for slide deep links), you can publish the deck automatically from `main` using **GitHub Actions**:
+
+1. In your GitHub repository, go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Create `.github/workflows/deploy-slides.yml`:
+
+```yaml
+name: Deploy Slidev Presentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'slides/**'
+      - '.github/workflows/deploy-slides.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: slides
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: slides/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Slidev SPA
+        run: npm run build -- --base /${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: slides/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+4. Push to `main` (or trigger **Deploy Slidev Presentation** manually from the **Actions** tab). Your deck will be published at:
+   ```text
+   https://<github-username>.github.io/<repo-name>/
+   ```
+   *(For a custom domain or `<username>.github.io` user/org site hosted at root `/`, omit `-- --base /${{ github.event.repository.name }}/`.)*
