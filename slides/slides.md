@@ -54,6 +54,110 @@ Pre-class reminder:
 -->
 
 ---
+layout: two-cols-header
+---
+
+<div class="forge-pill forge-pill-amber">Icebreaker · Room Pulse (1 of 2)</div>
+
+# Quick Room Pulse: AI &amp; MCP
+
+::left::
+
+<div class="forge-card forge-card-amber !py-3 !px-4">
+  <div class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-2">AI Adoption Escalator</div>
+  <div class="text-sm font-semibold text-slate-100 mb-3">Who uses AI in their development?</div>
+  <div class="space-y-2 text-xs">
+    <div v-click class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700/70">
+      <span class="font-mono text-amber-400 font-bold">1.</span>
+      <span>Keep your hand up if you use it <strong>Monthly</strong></span>
+    </div>
+    <div v-click class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/70 border border-amber-500/30">
+      <span class="font-mono text-amber-400 font-bold">2.</span>
+      <span>Keep your hand up if you use it <strong>Weekly</strong></span>
+    </div>
+    <div v-click class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-900/70 border border-amber-500/50">
+      <span class="font-mono text-amber-300 font-bold">3.</span>
+      <span>Keep your hand up if you use it <strong>Daily</strong></span>
+    </div>
+    <div v-click class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-400/60 text-amber-100">
+      <span class="font-mono text-amber-300 font-bold">4.</span>
+      <span>Keep your hand up if you're <strong>using it right now</strong> 👀</span>
+    </div>
+  </div>
+</div>
+
+::right::
+
+<div class="space-y-3">
+  <div v-click class="forge-card forge-card-rose !py-2.5 !px-3.5">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-rose-400 mb-0.5">The Human Clipboard</div>
+    <div class="text-sm font-bold text-slate-100">Who copy-pasted Jira tickets, stack traces, or query results into an AI chat this week?</div>
+  </div>
+
+  <div v-click class="forge-card forge-card-cyan !py-2.5 !px-3.5">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-0.5">MCP Experience · Step 1</div>
+    <div class="text-sm font-bold text-slate-100">Who has <em>used</em> an MCP server?</div>
+    <p class="!text-xs !text-slate-400 !mt-0.5 !mb-0">Connected an IDE, CLI, or desktop host to an existing tool server.</p>
+  </div>
+
+  <div v-click class="forge-card forge-card-emerald !py-2.5 !px-3.5">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-0.5">MCP Experience · Step 2</div>
+    <div class="text-sm font-bold text-slate-100">Who has <em>developed</em> an MCP server?</div>
+    <p class="!text-xs !text-slate-400 !mt-0.5 !mb-0">Written custom tools, resources, or prompts in any language.</p>
+  </div>
+</div>
+
+<!--
+Room Pulse Part 1 (2 mins):
+Click through the left AI escalator quickly ("using it right now" gets a laugh!).
+Then click through "The Human Clipboard" (punchline: MCP is how you stop being the human clipboard!) and the two MCP experience questions to gauge the room.
+-->
+
+---
+
+<div class="forge-pill forge-pill-cyan">Icebreaker · Room Pulse (2 of 2)</div>
+
+# Quick Room Pulse: Stack, Security &amp; The Forge
+
+<div class="grid grid-cols-2 gap-4 mt-4">
+  <div v-click class="forge-card forge-card-amber !py-3 !px-4">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 mb-1">Java &amp; Spring Stack</div>
+    <div class="text-sm font-bold text-slate-100 mb-1">Who writes Java / Spring Boot day-to-day?</div>
+    <p class="!text-xs !text-slate-300 !m-0">Keep your hand up if you've already tried <strong>Spring AI</strong>.</p>
+  </div>
+
+  <div v-click class="forge-card forge-card-rose !py-3 !px-4">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-rose-400 mb-1">Security Confession</div>
+    <div class="text-sm font-bold text-slate-100 mb-1">Who has blindly clicked "Allow" on an AI tool call without reading the arguments?</div>
+    <p class="!text-xs !text-slate-300 !m-0">Bonus: Whose company currently <strong>blocks</strong> third-party MCP servers?</p>
+  </div>
+
+  <div v-click class="forge-card forge-card-cyan !py-3 !px-4">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Agent Steering</div>
+    <div class="text-sm font-bold text-slate-100 mb-1">Who has written custom instructions, skills, or agent files?</div>
+    <p class="!text-xs !text-slate-300 !m-0">E.g., <code>AGENTS.md</code>, <code>copilot-instructions.md</code>, or <code>.cursorrules</code>.</p>
+  </div>
+
+  <div v-click class="forge-card forge-card-violet !py-3 !px-4">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-violet-400 mb-1">Roll for Initiative 🎲</div>
+    <div class="text-sm font-bold text-slate-100 mb-1">Who has ever rolled a d20 (D&amp;D / tabletop RPGs)?</div>
+    <p class="!text-xs !text-slate-300 !m-0">No RPG experience required—just sets the stage for <strong>The Tool Forge</strong>!</p>
+  </div>
+</div>
+
+<div v-click class="forge-callout mt-4 !text-xs">
+  <strong>Good News:</strong> Whether your hand stayed up or went down early, we start from the raw protocol and build everything step by step!
+</div>
+
+<!--
+Room Pulse Part 2 (2 mins):
+- Java & Spring / Spring AI: calibrates how fast to move through pom.xml and @Service in Module 2.
+- Security Confession ("blindly clicked Allow" + "company blocks third-party MCP"): always gets laughs and directly tees up Module 3!
+- Agent Steering: previews Module 4 (instructions, skills, custom agents).
+- Roll for Initiative (d20): fun energy lift introducing our Tool Forge theme and foreshadowing the interactive D20 MCP App in Module 5.
+-->
+
+---
 
 <div class="forge-pill forge-pill-cyan">Workshop Roadmap</div>
 
@@ -104,10 +208,6 @@ Pre-class reminder:
     </div>
     <div class="text-[11px] font-mono text-violet-300/80 mt-3 pt-2 border-t border-slate-700/60">30 min</div>
   </div>
-</div>
-
-<div class="forge-callout mt-6">
-  <strong>Hands-On Safety Net:</strong> Every lab has a Git checkpoint branch (<code>step-1-start</code> → <code>step-4-steering</code>) so nobody falls behind.
 </div>
 
 <!--
@@ -229,7 +329,7 @@ MCP is **one piece** of an effective AI setup — each customization layer solve
   </div>
 </div>
 
-<div class="forge-callout mt-4 !text-xs">
+<div v-click class="forge-callout mt-4 !text-xs">
   <strong>Today's Focus:</strong> Start by mastering the <strong>MCP protocol &amp; server</strong> (Modules 1–3), then layer on <strong>instructions, skills, and agents</strong> (Module 4) and <strong>MCP Apps</strong> (Module 5).
 </div>
 
@@ -1093,7 +1193,7 @@ Before steering our agent, understand **what each customization is** and **why y
   </div>
 </div>
 
-<div class="forge-callout forge-callout-cyan mt-4 !text-xs">
+<div v-click class="forge-callout forge-callout-cyan mt-4 !text-xs">
   <strong>Rule of Thumb:</strong> Put <em>universal rules</em> in <strong>Instructions</strong>, <em>task-specific workflows</em> in <strong>Skills</strong>, and <em>scoped roles/toolboxes</em> in <strong>Custom Agents</strong>.
 </div>
 

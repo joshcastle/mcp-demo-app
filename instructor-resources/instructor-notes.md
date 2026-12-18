@@ -22,6 +22,10 @@
 ## Module 1: The Protocol & Handshake (0:00 – 0:35 | 35 Mins)
 
 ### 1.1 Opening & Framing (10 mins)
+- **Quick Room Pulse (Show of Hands — Slides 2–3):**
+  - *AI cadence escalator:* Who uses AI in their development? Keep your hand up if Monthly → Weekly → Daily → using it right now!
+  - *Pain-point & MCP experience:* Who copy-pasted Jira tickets, stack traces, or query results into an AI chat this week? Who has **used** an MCP server? Who has **developed** an MCP server?
+  - *Stack, security, steering & Forge calibration:* Who writes Java/Spring Boot day-to-day (and tried Spring AI)? Who has blindly clicked "Allow" on a tool call (and whose company blocks third-party MCP servers)? Who has written custom instructions, skills, or agent files? Who has ever rolled a d20?
 - **Key Metaphor:** MCP is **USB-C for AI Agents**—decoupling the intelligence host from external tools and data so engineering teams stop writing brittle $M \times N$ custom adapters.
 - **Where MCP Fits in AI Customizations:** Briefly contrast:
   - **Context** (MCP Resources / RAG)

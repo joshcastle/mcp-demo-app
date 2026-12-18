@@ -63,7 +63,7 @@ Components:
 
 ### 8. Workshop Slide Deck (`slides/`)
 - **Files:** `slides/slides.md`, `slides/styles/index.css`, `slides/global-bottom.vue`, `slides/package.json`
-- A 31-slide **Slidev** presentation covering MCP fundamentals and every module in `instructor-resources/instructor-notes.md`, complete with Mermaid architecture/sequence diagrams, Shiki Magic Move code walkthroughs, and presenter notes.
+- A 33-slide **Slidev** presentation covering MCP fundamentals and every module in `instructor-resources/instructor-notes.md`, complete with Mermaid architecture/sequence diagrams, Shiki Magic Move code walkthroughs, and presenter notes.
 
 ---
 

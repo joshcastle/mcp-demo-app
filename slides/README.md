@@ -1,6 +1,6 @@
 # Forge Your Own AI Arsenal — Slidev Deck
 
-Interactive 31-slide developer presentation covering **Model Context Protocol (MCP)** fundamentals and all workshop modules from [`../instructor-resources/instructor-notes.md`](../instructor-resources/instructor-notes.md).
+Interactive 33-slide developer presentation covering **Model Context Protocol (MCP)** fundamentals and all workshop modules from [`../instructor-resources/instructor-notes.md`](../instructor-resources/instructor-notes.md).
 
 ## Prerequisites
 
