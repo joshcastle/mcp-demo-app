@@ -1,7 +1,7 @@
 # Instructor Runbook: Forge Your Own AI Arsenal (4-Hour Pre-Compiler)
 
 **Session Title:** Forge Your Own AI Arsenal: Building, Testing, and Wielding Custom MCP Servers  
-**Target Audience:** Intermediate Developers (Java 21+, Node 20+; VS Code recommended, other IDEs welcome; MCP-capable agent host optional for Module 4)  
+**Target Audience:** Intermediate Developers (see [`../PREREQUISITES.md`](../PREREQUISITES.md) for the attendee setup & verification guide)  
 **Total Runtime:** 240 Minutes (Includes 15-min break + 15-min buffer)  
 
 ---

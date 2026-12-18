@@ -67,8 +67,10 @@ Components:
 
 ## Prerequisites
 
+> **Attending the workshop?** See the full **[Attendee Prerequisites & Setup Guide](PREREQUISITES.md)** for installation links, verification commands, and pre-class dependency caching steps.
+
 - **Java 21+** (project targets Java 21)
-- **Node.js 20+ & npm** *(for editing/rebuilding the `ui/` MCP App frontend)*
+- **Node.js 20+ & npm** *(required for MCP Inspector and rebuilding the `ui/` MCP App frontend)*
 - **Node.js 22.22+ & npm** *(for running, building, or exporting the `slides/` Slidev deck)*
 
 ---
