@@ -676,8 +676,7 @@ Module 2.2 setup tour (10 mins):
 @Service
 public class DemoTools {
 
-    @McpTool(name = "hello_world",
-             description = "Returns a simple greeting.")
+    @McpTool(name = "hello_world", description = "Returns a simple greeting.")
     public String helloWorld() {
         return "Hello, World!";
     }
@@ -687,19 +686,10 @@ public class DemoTools {
 @Service
 public class DemoTools {
 
-    @McpTool(name = "hello_world",
-             description = "Returns a simple greeting.")
-    public String helloWorld() {
-        return "Hello, World!";
-    }
-
-    @McpTool(name = "greet_user",
-             description = "Greets a user by name.")
+    @McpTool(name = "greet_user", description = "Greets a user by name.")
     public String greetUser(
         @McpToolParam(description = "User's name", required = true) String name) {
-        if (name == null || name.isBlank()) {
-            return "Error: name cannot be blank. Please provide a name.";
-        }
+        if (name == null || name.isBlank()) return "Error: name cannot be blank.";
         return "Hello, " + name + "!";
     }
 }
@@ -708,18 +698,14 @@ public class DemoTools {
 @Service
 public class DemoTools {
 
-    @McpTool(name = "greet_user",
-             description = "Greets a user by name.")
+    @McpTool(name = "greet_user", description = "Greets a user by name.")
     public String greetUser(
         @McpToolParam(description = "User's name", required = true) String name) {
-        if (name == null || name.isBlank()) {
-            return "Error: name cannot be blank. Please provide a name.";
-        }
+        if (name == null || name.isBlank()) return "Error: name cannot be blank.";
         return "Hello, " + name + "!";
     }
 
-    @McpTool(name = "generate_random_number",
-             description = "Returns a random integer from 1 to 100.")
+    @McpTool(name = "generate_random_number", description = "Returns a random int 1–100.")
     public int generateRandomNumber() {
         return ThreadLocalRandom.current().nextInt(1, 101);
     }
@@ -727,8 +713,8 @@ public class DemoTools {
 ```
 ````
 
-<div v-click class="forge-callout mt-3 !text-xs">
-  <strong>Your Turn — Labs 1–3 (<code>labs/</code>):</strong> Build <code>welcome_to_the_forge</code> (Lab 1), <code>forge_weapon</code> with input validation (Lab 2), and <code>roll_d20</code> (Lab 3) — combine Labs 2 &amp; 3 into one restart &amp; verify in <strong>MCP Inspector</strong>!
+<div v-click class="forge-callout mt-3 !py-2 !px-3 !text-xs">
+  <strong>Your Turn — Labs 1–3 (<code>labs/</code>):</strong> Build <code>welcome_to_the_forge</code> (Lab 1), <code>forge_weapon</code> with validation (Lab 2), and <code>roll_d20</code> (Lab 3) — combine Labs 2 &amp; 3 into one restart &amp; verify in <strong>MCP Inspector</strong>!
 </div>
 
 <!--
