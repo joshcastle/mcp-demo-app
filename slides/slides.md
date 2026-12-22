@@ -381,6 +381,8 @@ flowchart LR
 Clarify the distinction between Host and Client — developers frequently conflate them.
 The Host is the IDE or agent platform (VS Code, Antigravity, Claude Desktop). It manages the LLM, user permissions, and multiple MCP Clients.
 Each MCP Client talks 1:1 to an MCP Server using JSON-RPC 2.0 messages.
+
+Each client-server pair negotiates its own protocol version, tracks its own capability state, and runs over its own isolated transport channel (STDIO or Streamable HTTP). Keeping them 1:1 prevents one crashing or misbehaving server from disrupting the session state or permissions of other servers.
 -->
 
 ---
@@ -576,15 +578,10 @@ Followed by a 15-min break (1:30 – 1:45).
 | **Execution Model** | Spawned as a local child process by the Host | Standalone web service (`http://127.0.0.1:8080/mcp`) |
 | **Spring AI Starter** | `spring-ai-starter-mcp-server` | `spring-ai-starter-mcp-server-webmvc` |
 | **Best For** | Local CLI tools, desktop hosts, single-user dev | Shared team services, microservices, gateways |
-| **Operational Gotchas** | Must suppress `stdout` logs/banners; host must cleanly terminate child processes | Standard HTTP logging; clean independent server lifecycle |
 
 <div class="grid grid-cols-2 gap-4 mt-5">
   <div v-click class="forge-callout forge-callout-rose">
     <strong>Why We Demo HTTP Today:</strong> STDIO reserves <code>stdout</code> for JSON-RPC and relies on host process cleanup (which can leave orphaned processes in dev tools). Streamable HTTP keeps lifecycles clean.
-  </div>
-
-  <div v-click class="forge-callout forge-callout-cyan">
-    <strong>WebMVC Note:</strong> In this repo, <code>protocol: STATELESS</code> returns <code>405</code> cleanly to <code>GET /mcp</code> so clients connect immediately over <code>POST /mcp</code> without hanging on open Tomcat SSE streams.
   </div>
 </div>
 
@@ -606,31 +603,38 @@ layout: two-cols-header
 
 ::left::
 
-<div class="text-xs font-semibold text-slate-200 mb-1">1. Maven Starter (<code>pom.xml</code>)</div>
+<div class="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1.5">
+  <span>1. Generate Project</span>
+  <a href="https://start.spring.io" target="_blank" rel="noopener" class="font-mono text-sky-300 underline decoration-sky-400/60 hover:text-sky-200">start.spring.io ↗</a>
+</div>
 
-```xml
-<dependency>
-  <groupId>org.springframework.ai</groupId>
-  <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
-</dependency>
-```
+<div class="forge-card forge-card-cyan !py-2.5 !px-3.5 space-y-2.5">
+  <div>
+    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Keep Defaults (Customize Metadata)</div>
+    <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-200">
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Maven</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Spring Boot 4.2.1</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Jar</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java 21</span>
+    </div>
+    <p class="!text-[11px] !text-slate-400 !mt-1 !mb-0">Update Group, Artifact, and Name metadata as you'd like.</p>
+  </div>
 
-<div class="text-xs font-semibold text-slate-200 mt-3 mb-1">2. Start &amp; Connect Locally</div>
-
-```bash
-# Start the Spring Boot MCP server (:8080/mcp)
-./mvnw spring-boot:run
-```
-
-<div class="forge-callout forge-callout-cyan mt-3 !text-xs">
-  <strong>MCP Inspector:</strong> Choose <strong>Streamable HTTP</strong> → <code>http://127.0.0.1:8080/mcp</code> → Click <strong>Connect</strong>.
+  <div class="pt-2 border-t border-slate-700/60">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 mb-1">Add Dependencies</div>
+    <ul class="!text-xs !text-slate-300 space-y-1.5 !pl-4 !m-0">
+      <li><strong>Spring Web</strong> — adds the servlet-based Spring MVC stack</li>
+      <li><strong>Model Context Protocol Server</strong> — adds Spring AI's MCP server starter</li>
+    </ul>
+  </div>
 </div>
 
 ::right::
 
-<div class="text-xs font-semibold text-slate-200 mb-1">3. Streamable HTTP (<code>application.yaml</code>)</div>
+<div class="text-xs font-semibold text-slate-200 mb-1.5">2. Configure Streamable HTTP (<code>src/main/resources/application.yaml</code>)</div>
 
-```yaml {5-10}
+```yaml {5-11}
 spring:
   application.name: the_tool_forge
   ai:
@@ -644,15 +648,20 @@ spring:
           resource: false   # enable in Module 5
 ```
 
-<div class="forge-callout mt-2.5 !text-xs">
+<div class="forge-callout mt-2.5 !py-2 !px-3 !text-xs">
   <strong>Least Capabilities:</strong> Turn off <code>prompt</code> and <code>resource</code> when your server only exposes tools — don't advertise empty primitives.
 </div>
-
+<div class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
+  <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> → MCP Inspector (<strong>Streamable HTTP</strong>) → <code>http://127.0.0.1:8080/mcp</code>
+</div>
 <!--
-Module 2.1 & 2.3 config tour:
-- Walk through the `spring-ai-starter-mcp-server-webmvc` dependency in `pom.xml`.
-- Start Spring Boot (`./mvnw spring-boot:run`) and connect MCP Inspector over Streamable HTTP (`http://127.0.0.1:8080/mcp`).
+Module 2.1 & 2.3 setup tour:
+- Open https://start.spring.io together and walk through project generation:
+  - Leave defaults: Maven, Java, Spring Boot 4.2.1, Packaging Jar, Java 21. Update Project Metadata as desired.
+  - Add Dependencies: "Spring Web" (servlet-based Spring MVC stack) and "Model Context Protocol Server" (Spring AI's MCP server starter).
+- Unzip, open in IDE, and replace `application.properties` with `application.yaml`.
 - Show explicitly turning off unused capabilities (`prompt: false`, `resource: false`) — foreshadowing flipping `resource: true` when we introduce MCP Apps in Module 5.
+- Start Spring Boot (`./mvnw spring-boot:run`) and connect MCP Inspector over Streamable HTTP (`http://127.0.0.1:8080/mcp`).
 -->
 
 ---
