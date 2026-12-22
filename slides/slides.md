@@ -655,7 +655,7 @@ spring:
   <strong>Least Capabilities:</strong> Disable unused <code>prompt</code>/<code>resource</code> primitives so the server only advertises what it implements.
 </div>
 <div v-click="4" class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
-  <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> <em>(or <code>-o</code> offline)</em> → MCP Inspector → <code>http://127.0.0.1:8080/mcp</code>
+  <strong>Start the App:</strong> <code>./mvnw spring-boot:run</code> and confirm the app starts up in the terminal without issue.
 </div>
 <!--
 Module 2.2 setup tour (10 mins):
