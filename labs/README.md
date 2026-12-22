@@ -2,7 +2,7 @@
 
 Welcome to the hands-on labs for **Forge Your Own AI Arsenal**!
 
-During the presentation, we walk through generic examples (`hello_world`, `greet_user`, `generate_random_number`, and `delete_record`). In these labs, you will apply those same concepts in **your own Spring Boot project** (created via [Spring Initializr](https://start.spring.io)) to build **The Tool Forge** MCP server piece by piece.
+During the presentation, we walk through generic examples (`hello_world`, `greet_user`, `generate_random_number`, and `delete_record`). In these labs, you will apply those same concepts in **your own Spring Boot project** (created via [Spring Initializr](https://start.spring.io) — or copied from the offline [`starter/`](../starter/) fallback if conference Wi-Fi is spotty) to build **The Tool Forge** MCP server piece by piece.
 
 > **How to use this repository:** Treat `mcp-demo-app` as your **reference guide and answer key**. Each lab folder below contains a requirements checklist (`README.md`) and a `solution/` snapshot showing the relevant Java/config files at the end of that lab so you can peek whenever you get stuck.
 
@@ -25,6 +25,8 @@ During the presentation, we walk through generic examples (`hello_world`, `greet
 ## Scope of Lab Snapshots
 
 Labs 1–6 each include a cumulative `solution/` snapshot containing only the relevant source files up to that point in the workshop. Place them at these relative paths inside your own Spring Boot project (substituting `<your-base-package>` with the Group + Artifact package you chose on Spring Initializr, e.g., `com/codemash/workshop/mcp/demo_server`):
+
+> **Copying from `solution/`?** If you chose a custom Group/Artifact on Spring Initializr, **keep your own `package ...;` line at line 1** when pasting from `solution/`—otherwise Spring Boot component scanning will not discover your `@Service` tools! *(Using [`starter/`](../starter/) or Group `com.codemash.workshop.mcp` / Artifact `demo_server` matches the snapshots verbatim.)*
 
 - `src/main/resources/application.yaml`
 - `src/main/resources/static/d20-app.html` *(Lab 6)*

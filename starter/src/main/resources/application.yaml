@@ -1,0 +1,4 @@
+# Lab 1: Configure your Streamable HTTP MCP server here
+spring:
+  application:
+    name: the_tool_forge

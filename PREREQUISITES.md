@@ -5,7 +5,7 @@
 
 **Please Note:** These instructions are very thorough to be helpful—do not be intimidated! You really just need a modern IDE ready for Java 21 development and the ability to run a Node package. An MCP-capable AI agent with credits/tokens is a nice-to-have bonus.
 
-> **How you will work during class:** You will generate **your own Spring Boot project** via [Spring Initializr (`start.spring.io`)](https://start.spring.io) and build your MCP server there. Treat this repository (`mcp-demo-app`) as your **reference guide and lab answer key** (see [`labs/`](labs/README.md)).
+> **How you will work during class:** You will generate **your own Spring Boot project** via [Spring Initializr (`start.spring.io`)](https://start.spring.io) and build your MCP server there. If conference Wi-Fi is slow or unavailable, this repo also includes a ready-to-copy offline **[`starter/`](starter/)** project using the exact same pre-cached dependencies! Treat `mcp-demo-app` as your **reference guide and lab answer key** (see [`labs/`](labs/README.md)).
 
 > **Please complete this setup before arriving at the workshop** (at home or on hotel Wi-Fi). Conference Wi-Fi can throttle large Maven and npm downloads, and completing the pre-cache steps below ensures you can dive straight into building instead of waiting on downloads.
 
@@ -16,11 +16,11 @@
 | Tool | Minimum Version | Recommended | Why You Need It |
 | :--- | :--- | :--- | :--- |
 | **[Java JDK (Adoptium Temurin)](https://adoptium.net/temurin/releases/?version=21)** | **Java 21** | Java 21 LTS ([Temurin](https://adoptium.net/temurin/releases/?version=21), [Corretto](https://aws.amazon.com/corretto/), [Zulu](https://www.azul.com/downloads/?version=java-21-lts), or [Oracle](https://www.oracle.com/java/technologies/downloads/#java21)) | Compiles and runs the Spring Boot 4.2 + Spring AI 2.1 MCP server. *Must be a full JDK (`javac`), not a JRE.* |
-| **[Node.js & npm](https://nodejs.org/en/download)** | **Node 20+** | **Node 22 LTS** (`22.22+`) | Runs the official **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** and reference MCP server (`@modelcontextprotocol/server-everything`). *(Node `22.22+` is also needed if you want to run the Slidev deck locally.)* |
+| **[Node.js & npm](https://nodejs.org/en/download)** | **Node 20+** | **Node 22 LTS** | Runs the official **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** and reference MCP server (`@modelcontextprotocol/server-everything`). |
 | **[Git](https://git-scm.com/downloads)** | Any recent version | Latest | Clones this reference & answer-key repository (`mcp-demo-app`) and tracks your own workshop project. |
 | **[Maven](https://maven.apache.org/download.cgi)** *(optional)* | **3.9+** | Bundled `./mvnw` wrapper | Projects from [Spring Initializr](https://start.spring.io) and this repo include the Maven Wrapper (`./mvnw` / `.\mvnw.cmd`), so a global Maven install is optional. |
 | **IDE / Code Editor** | Latest | **[VS Code](https://code.visualstudio.com/)** | Writing Java tools, editing `application.yaml`, and wiring your local MCP server in Module 5. |
-| **Web Browser** | Modern Chromium / Firefox / Safari | **[Chrome](https://www.google.com/chrome/)** or **[Edge](https://www.microsoft.com/edge)** | Renders the MCP Inspector web UI (`http://localhost:6274`). |
+| **Web Browser** | Modern Chromium / Firefox / Safari | **[Chrome](https://www.google.com/chrome/)** or **[Edge](https://www.microsoft.com/edge)** | Renders the MCP Inspector web UI (open the exact `http://localhost:6274/...` URL printed in your terminal, including any auth token parameter). |
 
 ### Recommended VS Code Extensions *(if using VS Code)*
 - **[Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)** (`vscjava.vscode-java-pack`)
@@ -32,7 +32,7 @@
 
 ---
 
-## 2. Quick Verification (One Command)
+## 2. Quick Verification
 
 > **Windows PowerShell Tip:** If running `npm` or `npx` fails with `running scripts is disabled on this system`, either use `npm.cmd` / `npx.cmd` (works everywhere without changing policies) or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
@@ -59,7 +59,7 @@ Do these three quick steps **before class** so all Java and npm packages are cac
 git clone https://github.com/joshcastle/mcp-demo-app.git
 cd mcp-demo-app
 ```
-*(During the workshop you will create your own fresh project via [Spring Initializr](https://start.spring.io); cloning this repo gives you offline access to the lab requirements, answer snapshots in [`labs/`](labs/README.md), and pre-caches Maven dependencies.)*
+*(During the workshop you will create your own fresh project via [Spring Initializr](https://start.spring.io) or copy the offline [`starter/`](starter/) fallback; cloning this repo gives you offline access to the starter project, lab requirements, answer snapshots in [`labs/`](labs/README.md), and pre-caches Maven dependencies.)*
 
 ### Step B: Pre-Download Maven Dependencies & Run the Smoke Test
 This downloads Spring Boot 4.2, Spring AI 2.1, and all transitive dependencies into your local `~/.m2` cache so your Spring Initializr project builds instantaneously in class:

@@ -9,7 +9,7 @@ public class ArsenalTools {
 
     @McpTool(
         name = "welcome_to_the_forge",
-        description = "Welcome to the Forge! This tool will help you get started with your modding journey.",
+        description = "Welcome to the Forge! This tool will help you get started with your forging journey.",
         annotations = @McpTool.McpAnnotations(
             destructiveHint = false,
             readOnlyHint = true,
@@ -17,7 +17,7 @@ public class ArsenalTools {
         )
     )
     public String welcomeToTheForge() {
-        return "Welcome to the Forge! This tool will help you get started with your modding journey.";
+        return "Welcome to the Forge! This tool will help you get started with your forging journey.";
     }
 
     @McpTool(
@@ -33,6 +33,15 @@ public class ArsenalTools {
         @McpToolParam(description = "Base material", required = true) String baseMaterial,
         @McpToolParam(description = "Enchantment bonus from 0 to 3", required = true) int enchantmentBonus
     ) {
+        if (baseMaterial == null || baseMaterial.isBlank()) {
+            return "Error: baseMaterial cannot be blank. Please provide a material such as steel, mithril, or adamantine.";
+        }
+        if (enchantmentBonus < 0 || enchantmentBonus > 3) {
+            return String.format(
+                "Error: enchantmentBonus %d is out of range. Please retry with a value between 0 and 3.",
+                enchantmentBonus
+            );
+        }
         return String.format("Weapon forged with %s and enchantment bonus %d", baseMaterial, enchantmentBonus);
     }
 
@@ -48,6 +57,9 @@ public class ArsenalTools {
     public String destroyArtifact(
         @McpToolParam(description = "Artifact ID to destroy", required = true) String artifactId
     ) {
+        if (artifactId == null || artifactId.isBlank()) {
+            return "Error: artifactId cannot be blank. Please provide a valid artifact ID to destroy.";
+        }
         return String.format("Artifact with ID %s has been destroyed.", artifactId);
     }
 }

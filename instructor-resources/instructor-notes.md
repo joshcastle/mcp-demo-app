@@ -8,9 +8,10 @@
 
 ## Instructor Pre-Class Checklist (30 Mins Before Doors Open)
 
-- [ ] **Offline Fallbacks:** Verify venue Wi-Fi throughput. Keep a local USB drive or local Git bundle on hand with the starter repository and pre-cached `.m2` Maven dependencies in case conference Wi-Fi throttles.
-- [ ] **Pre-Cache Inspector:** Run `npx -y @modelcontextprotocol/inspector` once before class so the package is cached locally and launches instantaneously during live demos.
-- [ ] **Starting Point & Answer Key:** Attendees generate their own project at [`start.spring.io`](https://start.spring.io) and do their hands-on work there. Keep `mcp-demo-app` (`labs/lab-01` through `labs/lab-07`) open as the live reference guide and answer key.
+- [ ] **Offline Fallbacks:** Verify venue Wi-Fi throughput. Keep a local USB drive or local Git bundle on hand with `mcp-demo-app` (which includes the offline [`../starter/`](../starter/) skeleton matching root `pom.xml`) and pre-cached `.m2` Maven dependencies in case conference Wi-Fi throttles.
+- [ ] **Pre-Cache Inspector:** Run `npx -y @modelcontextprotocol/inspector` once before class so the package is cached locally and launches instantaneously during live demos. *(Keep package versions unpinned; if behavior changes between versions, use it live to illustrate why pinning/vetting matters in production!)*
+- [ ] **Pre-Wire Host for Module 3.2 Demo:** Connect your running reference server (`http://127.0.0.1:8080/mcp`) to VS Code or Antigravity **before doors open** so you can smoothly trigger the `destroy_artifact` **Allow / Deny** confirmation prompt live during Module 3.2 (before attendees connect their own hosts in Module 5.1).
+- [ ] **Starting Point & Answer Key:** Attendees generate their own project at [`start.spring.io`](https://start.spring.io) (or copy [`../starter/`](../starter/) if Wi-Fi is spotty) and do their hands-on work there. Keep `mcp-demo-app` (`labs/lab-01` through `labs/lab-07`) open as the live reference guide and answer key.
 - [ ] **Display Readability:** Set terminal font size to **18pt+** (high-contrast theme) and browser/Inspector zoom to **150%**.
 - [ ] **Clean Terminal Layout:** Open 3 labeled terminal tabs:
   1. `Inspector` — For running `npx @modelcontextprotocol/inspector`
@@ -19,9 +20,9 @@
 
 ---
 
-## Module 1: The Protocol & Handshake (0:00 – 0:30 | 30 Mins)
+## Module 1: The Protocol & Handshake (0:00 – 0:35 | 35 Mins)
 
-### 1.1 Opening & Framing (10 mins)
+### 1.1 Opening & Framing (12 mins)
 - **Quick Room Pulse (Show of Hands — Slides 2–3):**
   - *AI cadence escalator:* Who uses AI in their development? Keep your hand up if Monthly → Weekly → Daily → using it right now!
   - *Pain-point & MCP experience:* Who copy-pasted Jira tickets, stack traces, or query results into an AI chat this week? Who has **used** an MCP server? Who has **developed** an MCP server?
@@ -33,7 +34,7 @@
   - **Workflows** (MCP Prompts / Skills)
   - **Behavioral Steering** (Instruction files / Custom Agents)
 
-### 1.2 Guided Walkthrough: The MCP Inspector (20 mins)
+### 1.2 Guided Walkthrough: The MCP Inspector (23 mins)
 Have attendees open two terminal tabs to run the official reference server over **Streamable HTTP** and inspect the wire protocol with MCP Inspector before writing any Java code *(running the reference server in its own terminal avoids MCP Inspector spawning and potentially orphaning local STDIO child processes)*:
 
 **Commands for Attendees:**
@@ -45,7 +46,7 @@ npx -y @modelcontextprotocol/server-everything streamableHttp
 npx @modelcontextprotocol/inspector
 ```
 
-In the Inspector web UI, select **Transport Type: Streamable HTTP**, enter `http://127.0.0.1:3001/mcp`, and click **Connect**. *(Stop Terminal 1 cleanly with `Ctrl+C` before starting Spring Boot in Module 2.)*
+Open the **exact `http://localhost:6274/...` URL printed in Terminal 2** *(including any `MCP_PROXY_AUTH_TOKEN` query parameter)*. In the Inspector web UI, select **Transport Type: Streamable HTTP**, enter `http://127.0.0.1:3001/mcp`, and click **Connect**. *(Stop Terminal 1 cleanly with `Ctrl+C` before starting Spring Boot in Module 2.)*
 
 **What to Highlight Live on Screen:**
 1. **The Handshake (`initialize` -> `notifications/initialized`):** Point out protocol version negotiation and capability exchange in the Inspector's JSON-RPC history/console pane.
@@ -57,19 +58,10 @@ In the Inspector web UI, select **Transport Type: Streamable HTTP**, enter `http
 
 ---
 
-## Module 2: Forging a Spring AI MCP Server (0:30 – 1:25 | 55 Mins)
+## Module 2: Forging a Spring AI MCP Server (0:35 – 1:25 | 50 Mins)
 
-### 2.1 Project Setup & Architecture Tour (15 mins)
-- Walk attendees through generating **their own** Spring Boot project at [`start.spring.io`](https://start.spring.io) *(this repository, `mcp-demo-app`, serves as the reference implementation and lab answer key)*:
-  1. Keep defaults: **Maven**, **Java**, **Spring Boot 4.2.1**, **Jar**, **Java 21** (customize Group, Artifact, and Name metadata as desired).
-  2. Add Dependencies: **Spring Web** (servlet-based Spring MVC stack) and **Model Context Protocol Server** (Spring AI's MCP server starter).
-  3. Generate, unzip, and open in VS Code (with **Java Extension Pack** + **Spring Boot Extension Pack**) or IntelliJ IDEA.
-- Walk through `pom.xml`:
-  - `spring-ai-bom` (2.1+)
-  - `spring-ai-starter-mcp-server-webmvc` (for Streamable HTTP) vs. `spring-ai-starter-mcp-server` (for STDIO-only). We will use the `webmvc` variant (Streamable HTTP) for all hands-on labs and live demos, and cover STDIO conceptually below.
-
-### 2.2 Transport Modes: STDIO vs. Streamable HTTP (10 mins)
-Review the architectural trade-offs as a conceptual discussion before attendees write their first tool *(note: we intentionally keep STDIO as a discussion topic rather than a live Inspector demo, since Inspector's process cleanup for spawned local STDIO servers can be flaky and leave orphaned processes behind)*:
+### 2.1 Transport Modes: STDIO vs. Streamable HTTP (10 mins)
+Review the architectural trade-offs as a conceptual discussion **before** creating the project so attendees understand *why* we choose `webmvc` / Streamable HTTP *(Slide 13; note: we intentionally keep STDIO as a discussion topic rather than a live Inspector demo, since Inspector's process cleanup for spawned local STDIO servers can be flaky and leave orphaned processes behind)*:
 
 | Feature | STDIO Transport | Streamable HTTP Transport |
 | :--- | :--- | :--- |
@@ -77,22 +69,31 @@ Review the architectural trade-offs as a conceptual discussion before attendees 
 | **Best For** | Local CLI tools, desktop hosts, single-user dev | Shared team services, remote microservices, gateways |
 | **Operational Gotchas** | **Must** disable Spring banner & console logs (`stdout` is reserved for JSON-RPC!); host must cleanly terminate child processes | Standard HTTP logging works normally; clean independent server lifecycle |
 
+### 2.2 Project Setup & Architecture Tour (10 mins)
+- Walk attendees through generating **their own** Spring Boot project at [`start.spring.io`](https://start.spring.io) *(Slide 14 — or have anyone on slow/offline conference Wi-Fi copy [`../starter/`](../starter/) via `cp -r starter ../my-tool-forge`, which uses the exact same pre-cached `pom.xml` and already has `application.yaml`!)*:
+  1. Keep defaults: **Maven**, **Java**, **Spring Boot 4.2.0** *(or current 4.2.x)*, **Jar**, **Java 21**. Recommend Group `com.codemash.workshop.mcp` and Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim *(remind anyone choosing a custom package to keep their own `package` line at line 1 when peeking at solutions!)*.
+  2. Add Dependencies: **Spring Web** (servlet-based Spring MVC stack) and **Model Context Protocol Server** (Spring AI's MCP server starter).
+  3. Generate, unzip, open in VS Code (with **Java Extension Pack** + **Spring Boot Extension Pack**) or IntelliJ IDEA, and **delete `application.properties`** when creating `application.yaml`.
+- Walk through `pom.xml`:
+  - `spring-ai-bom` (2.1+)
+  - `spring-ai-starter-mcp-server-webmvc` (for Streamable HTTP) vs. `spring-ai-starter-mcp-server` (for STDIO-only).
+- Explain `protocol: STATELESS` in plain English: each HTTP `POST` is self-contained with no sticky SSE session—avoiding Tomcat connection hangs and keeping local dev and scaling simple.
+
 ### 2.3 Generic Walkthrough & Hands-On Labs 1–4 (30 mins)
 
 **Part A — Instructor Walkthrough (Generic Examples on Slides 15–16):**
 Walk through 4 simple, domain-neutral `@McpTool` examples so attendees grasp the mechanics cleanly before applying them to **The Tool Forge**:
 1. **`hello_world`** — Zero-parameter `@McpTool` returning `"Hello, World!"`.
-2. **`greet_user`** — Parameterized `@McpTool` accepting `@McpToolParam(description = "User's name", required = true) String name`. Highlight how Spring AI reflects Java types and `@McpToolParam` descriptions into the JSON Schema LLMs read.
+2. **`greet_user`** — Parameterized `@McpTool` accepting `@McpToolParam(description = "User's name", required = true) String name` **plus a 3-line server-side blank check**. Highlight two lessons: (a) Spring AI reflects Java types and `@McpToolParam` descriptions into the JSON Schema LLMs read, and (b) descriptions are hints, *not* enforcement—always validate inputs server-side and return an actionable error string so the LLM can self-correct!
 3. **`generate_random_number`** — Returning a real random `int` via `ThreadLocalRandom.current().nextInt(1, 101)` (why Java randomness beats LLM guessing).
 4. **`delete_record`** *(The Security Gap demo)* — An irreversible deletion tool with **no** `@McpAnnotations` yet. Open MCP Inspector's `tools/list` output and compare `delete_record` with `hello_world`: aside from free-text prose, they look **structurally identical**!
 
 **Part B — Attendee Hands-On Labs (The Tool Forge Theme):**
-Direct attendees to build their own Tool Forge tools incrementally in their Spring Initializr repo using the requirements and `solution/` peek snapshots in `labs/`:
+Direct attendees to build their own Tool Forge tools incrementally in their Spring Initializr / `starter/` repo using the requirements and `solution/` peek snapshots in `labs/`:
 
-1. **[Lab 1: Welcome to the Forge](../labs/lab-01-welcome-to-the-forge/README.md)** — Replace `application.properties` with `application.yaml` (`protocol: STATELESS`, `capabilities.prompt: false`, `capabilities.resource: false`) and create `welcome_to_the_forge` in `ArsenalTools.java`. Verify in MCP Inspector (`http://127.0.0.1:8080/mcp`).
-2. **[Lab 2: Forge Weapon](../labs/lab-02-forge-weapon/README.md)** — Add `forge_weapon(String baseMaterial, int enchantmentBonus)` with `@McpToolParam` and inspect the generated JSON Schema.
-3. **[Lab 3: Roll d20](../labs/lab-03-roll-d20/README.md)** — Create a basic `roll_d20` tool in `DiceTools.java` returning a random `int` between `1` and `20` *(no MCP App UI yet — we upgrade this iteratively in Module 4, Lab 6!)*.
-4. **[Lab 4: Destroy Artifact](../labs/lab-04-destroy-artifact/README.md)** — Add `destroy_artifact(String artifactId)` *(deliberately without `@McpAnnotations` yet)*, verify all 4 Forge tools in MCP Inspector, and end with the cliffhanger: *"Aside from prose, how would an MCP Host know `destroy_artifact` is dangerous while `welcome_to_the_forge` is harmless?"*
+1. **[Lab 1: Welcome to the Forge](../labs/lab-01-welcome-to-the-forge/README.md)** — Delete `application.properties`, create `application.yaml` (`protocol: STATELESS`, `capabilities.prompt: false`, `capabilities.resource: false`), and create `welcome_to_the_forge` in `ArsenalTools.java`. Verify in MCP Inspector (`http://127.0.0.1:8080/mcp`).
+2. **[Lab 2: Forge Weapon](../labs/lab-02-forge-weapon/README.md) + [Lab 3: Roll d20](../labs/lab-03-roll-d20/README.md) *(Combined Restart Cycle)*** — Add `forge_weapon(String baseMaterial, int enchantmentBonus)` with `@McpToolParam` and server-side validation (`0`–`3` + non-blank material, returning clear self-correction errors), then add `roll_d20` in `DiceTools.java` returning a random `int` (`1`–`20`). Restart once and verify both tools in MCP Inspector (including testing an out-of-range `enchantmentBonus = 99`!).
+3. **[Lab 4: Destroy Artifact](../labs/lab-04-destroy-artifact/README.md)** — Add `destroy_artifact(String artifactId)` *(with blank check, but deliberately without `@McpAnnotations` yet)*, verify all 4 Forge tools in MCP Inspector, and end with the cliffhanger: *"Aside from prose, how would an MCP Host know `destroy_artifact` is dangerous while `welcome_to_the_forge` is harmless?"*
 
 **`application.yaml` (Streamable HTTP Mode — `labs/lab-01-welcome-to-the-forge/solution/application.yaml`):**
 ```yaml
@@ -163,7 +164,7 @@ Reiterate that annotations are **advisory and untrusted**: they improve host UX,
 
 ---
 
-## Module 4: Interactive MCP Apps — Lab 6 (2:25 – 3:00 | 35 Mins)
+## Module 4: Interactive MCP Apps — Lab 6 (2:25 – 2:55 | 30 Mins)
 
 ### 4.1 MCP Apps Architecture & Live Teaser (10 mins)
 **Why MCP Apps BEFORE Agent Steering?**
@@ -187,13 +188,11 @@ Walk through how **Tool + Resource + App Capability** link together:
 **Quick 60-Second Teaser Demo (before Lab 6):**
 In Antigravity (or another MCP Apps host), prompt *"Roll a d20"* against your reference server, click **Roll d20** inside the inline card twice, and point out zero LLM round-trips—then let attendees build it themselves!
 
-### 4.2 Hands-On Lab 6: Upgrading `roll_d20` Iteratively ([`labs/lab-06-d20-mcp-app`](../labs/lab-06-d20-mcp-app/README.md)) (25 mins)
-> **Facilitation Tip:** Emphasize that Lab 6 requires **zero `npm install` or frontend bundling**—attendees copy the pre-built `d20-app.html` from `labs/lab-06-d20-mcp-app/solution/d20-app.html` and focus strictly on the **4 iterative MCP protocol steps** using copy-paste snippets:
+### 4.2 Hands-On Lab 6: Upgrading `roll_d20` in 2 Checkpoints ([`labs/lab-06-d20-mcp-app`](../labs/lab-06-d20-mcp-app/README.md)) (20 mins)
+> **Facilitation Tip:** Emphasize that Lab 6 requires **zero `npm install` or frontend bundling**—attendees copy the pre-built `d20-app.html` from `labs/lab-06-d20-mcp-app/solution/d20-app.html` and focus strictly on the **4 MCP protocol steps grouped into 2 fast restart checkpoints** using copy-paste snippets. Explicitly frame `getD20AppHtml()` and the `MetaProvider` inner classes as copy-paste Java plumbing (*Java annotations can't hold nested JSON objects, so Spring AI uses `MetaProvider` to supply `_meta`*) so attendees keep their eyes on `ui://dice/d20.html`, `text/html;profile=mcp-app`, and `"resourceUri"`:
 
-1. **Step 1 — Advertise `resources` (`application.yaml`):** Flip `resource: true` → reconnect Inspector → verify `resources` appears in the `initialize` handshake.
-2. **Step 2 — Dual Output (`DiceTools.java`):** Upgrade `rollD20()` to return `McpSchema.CallToolResult` with text `content` + JSON `structuredContent` → verify both appear in Inspector `tools/call`.
-3. **Step 3 — Serve `ui://` Resource (`d20-app.html` + `@McpResource`):** Copy `d20-app.html` to `src/main/resources/static/d20-app.html`, add `getD20AppHtml()` + `D20ResourceMetaProvider` → verify `ui://dice/d20.html` (`text/html;profile=mcp-app`) appears and loads in Inspector's **Resources** tab.
-4. **Step 4 — Bind Tool ↔ UI (`D20ToolMetaProvider`):** Wire `metaProvider = D20ToolMetaProvider.class` onto `@McpTool` → verify `_meta.ui.resourceUri` appears in `tools/list`!
+1. **Checkpoint A (Steps 1 & 2 — Restart #1):** Flip `capabilities.resource: true` in `application.yaml` and upgrade `rollD20()` in `DiceTools.java` to return `McpSchema.CallToolResult` (text `content` + JSON `structuredContent`) → restart once and verify both `capabilities.resources` in `initialize` and dual output in `tools/call`.
+2. **Checkpoint B (Steps 3 & 4 — Restart #2):** Copy `d20-app.html` to `src/main/resources/static/d20-app.html`, add `getD20AppHtml()` + `D20ResourceMetaProvider` + `D20ToolMetaProvider`, and wire `metaProvider = D20ToolMetaProvider.class` onto `@McpTool` → restart once and verify `ui://dice/d20.html` (`text/html;profile=mcp-app`) in Inspector's **Resources** tab and `_meta.ui.resourceUri` in `tools/list`!
 
 **Watch-Outs While Walking the Room:**
 - Remind attendees to keep their class named `DiceTools.java` (matching Labs 3–5) so they don't accidentally register two `roll_d20` tools.
@@ -202,21 +201,22 @@ In Antigravity (or another MCP Apps host), prompt *"Roll a d20"* against your re
 
 ---
 
-## Module 5: Arming Agents, Reliable Steering & Plugins — Lab 7 (3:00 – 4:00 | 60 Mins)
+## Module 5: Arming Agents, Reliable Steering & Plugins — Lab 7 (2:55 – 3:45 | 50 Mins)
 
 ### 5.1 Wiring the Server to an Agent Host & Baseline Test (10 mins)
 - Have attendees connect their IDE/agent host (VS Code `.vscode/mcp.json` or Antigravity `mcp_config.json`) to their running Lab 6 server (`http://127.0.0.1:8080/mcp`) — this is **Step 0** of Lab 7.
 - *(Fun quick win)* Let attendees with an MCP Apps-capable host try `"Roll a d20"` first to celebrate seeing their Lab 6 visual die live!
 - **Baseline Test (Tool Dilution):** Open a fresh chat and prompt *"I need gear for a dragon fight"*. Observe whether the agent skips `forge_weapon`, writes generic prose, or invents an `enchantmentBonus` without rolling `roll_d20`.
+- **Bridge to Module 2 — Layer 0 of Steering:** Point out that crisp, non-overlapping `@McpTool` and `@McpToolParam` descriptions are always **Layer 0** of steering before you add Instructions, Skills, or Custom Agents.
 
-### 5.2 Steering Concepts & Hands-On Lab 7 ([`labs/lab-07-instructions-skills-agents`](../labs/lab-07-instructions-skills-agents/README.md)) (35 mins)
+### 5.2 Steering Concepts & Hands-On Lab 7 ([`labs/lab-07-instructions-skills-agents`](../labs/lab-07-instructions-skills-agents/README.md)) (30 mins)
 - **Conceptual Overview (5 mins — Slide 31):** Differentiate the 3 layers before editing files:
   - **Instruction Files** (`AGENTS.md`, `.github/copilot-instructions.md`): Short, **always-on** repo guardrails injected into every turn. Keep brief to avoid burning context tokens.
   - **Agent Skills** (`.agents/skills/*/SKILL.md` + `references/`): Reusable multi-step workflow playbooks loaded on demand via **progressive disclosure**.
   - **Custom Agents** (`.agents/agents/*.md`, `.github/agents/*.agent.md`): Dedicated personas with tailored system prompts and a **restricted subset of tools** to eliminate tool dilution.
   - *Rule of thumb:* Universal guardrails → **Instructions**; task-specific workflows → **Skills**; scoped roles/toolboxes → **Custom Agents**.
 
-- **Hands-On Lab 7 — Copy, Paste & Tweak (30 mins — built-in time-saver tracks!):**
+- **Hands-On Lab 7 — Copy, Paste & Tweak (25 mins — built-in time-saver tracks!):**
   Rather than typing hundreds of lines of markdown from scratch, attendees copy-paste each starter from `labs/lab-07-instructions-skills-agents/starter/`, verify the **before vs. after** impact in a fresh chat, and make **one unmistakable tweak** to feel how each layer responds:
   1. **Part 1 — `AGENTS.md` (Always-On):** Copy `starter/AGENTS.md` → re-run *"I need gear for a dragon fight"* → tweak 1 rule (e.g., opener rule, enchantment cap, or Forge Master voice) and re-test.
   2. **Part 2 — `arcane-smithing` Skill (Progressive Disclosure):** Copy `starter/.agents/skills/arcane-smithing/` → prompt *"Forge me a weapon for a dragon fight"* → watch it chain `welcome_to_the_forge` → `references/materials.md` → **`roll_d20` (Lab 6 visual D20 card!)** → `forge_weapon` → tweak by adding a brand-new material (e.g., `starforged-titanium`) to `materials.md` and testing!
@@ -225,10 +225,10 @@ In Antigravity (or another MCP Apps host), prompt *"Roll a d20"* against your re
 > **Time-Compression Guide (if running short on time):**
 > - **10 mins remaining:** Do **Part 1 (`AGENTS.md` + 1 tweak)** hands-on, then live-demo Parts 2 & 3 on screen.
 > - **20 mins remaining:** Do **Parts 1 & 2** hands-on, then live-demo Part 3 (`dungeon-master`).
-> - **Full 30 mins:** Let attendees complete all 3 parts and share their funniest tweaks with the room!
+> - **Full 25+ mins:** Let attendees complete all 3 parts and share their funniest tweaks with the room!
 
-### 5.3 Unified Architecture, Bonus Plugin Packaging & Final Q&A (15 mins)
-- **Unified Architecture (5 mins):** Tie the full workshop together with the customization stack table:
+### 5.3 Unified Architecture, Bonus Plugin Packaging & Wrap-Up (10 mins)
+- **Unified Architecture (4 mins):** Tie the full workshop together with the customization stack table:
 
 | Customization Layer | Role in the Stack | Adventure Analogy |
 | :--- | :--- | :--- |
@@ -239,12 +239,18 @@ In Antigravity (or another MCP Apps host), prompt *"Roll a d20"* against your re
 | **MCP Tools** | Authenticated actions & side effects | Weapons & Spells |
 | **MCP Apps** | Sandboxed interactive UIs bound to tools & `ui://` resources | Enchanted Scrying Glass / Tactical HUD |
 
-- **Bonus Plugin Distribution (5 mins, or Q&A reference):** Show how all 4 layers (MCP server, MCP App, `arcane-smithing` skill, `dungeon-master` agent, and `AGENTS.md` rules) bundle into a single Plugin (details below).
-- **Final Q&A & Takeaways (5 mins):**
+- **Bonus Plugin Distribution (3 mins, or Q&A reference):** Show how all 4 layers (MCP server, MCP App, `arcane-smithing` skill, `dungeon-master` agent, and `AGENTS.md` rules) bundle into a single Plugin (details below).
+- **Wrap-Up Takeaways (3 mins):**
   1. **Inspect before trusting** (always audit handshakes, capabilities, and schemas in MCP Inspector).
-  2. **Annotate & gate destructive actions** (use metadata hints, registries, gateways, and runtime policy controls).
-  3. **Steer agents explicitly** (pair MCP servers & Apps with instruction files, skills, and scoped custom agents).
-- Share the final GitHub repository URL (`mcp-demo-app`) with all **7** lab guides & snapshots (`labs/lab-01` through `labs/lab-07`) plus the complete reference server (`src/`, `ui/`, `.agents/`).
+  2. **Annotate & gate destructive actions** (use metadata hints, server-side validation, registries, gateways, and runtime policy controls).
+  3. **Steer agents explicitly** (pair MCP servers & Apps with clear tool descriptions, instruction files, skills, and scoped custom agents).
+- Share the final GitHub repository URL (`mcp-demo-app`) with `starter/`, all **7** lab guides & snapshots (`labs/lab-01` through `labs/lab-07`), plus the complete reference server (`src/`, `ui/`, `.agents/`).
+
+---
+
+## Buffer & Open Q&A (3:45 – 4:00 | 15 Mins)
+
+- Dedicated slack for earlier Wi-Fi/environment overruns, extra hands-on tweaking in Lab 7, live Plugin walkthroughs, or deep-dive architecture/security Q&A.
 
 ---
 
@@ -264,7 +270,9 @@ Throughout the workshop we built four distinct customization layers that each pl
 
 Shipping these as loose files forces every developer to manually wire `mcp_config.json`, copy skills, drop in agent personas, and maintain rules separately. A **Plugin** packages all of them into a single namespaced directory that installs, enables, disables, and upgrades as **one atomic unit**.
 
-### Target Plugin Directory Layout
+### Target Plugin Directory Layout *(Antigravity Format Example)*
+> **Host-Agnostic Note:** The directory layout below (`plugin.json`, `~/.gemini/config/plugins/`) illustrates **Antigravity's** plugin convention. Other AI hosts (e.g., Claude Code plugins, VS Code extension packs/bundles) use their own packaging formats, but the underlying layers being bundled (MCP server, skills, agents, and rules) are universal.
+
 Place the bundle under `~/.gemini/config/plugins/the-tool-forge/` (global, auto-discovered) or `.agents/plugins/the-tool-forge/` (checked into a team repo):
 
 ```text

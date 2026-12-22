@@ -2,9 +2,9 @@
 
 A local **Model Context Protocol (MCP)** reference server and workshop answer key built with **Spring Boot 4.2** and **Spring AI 2.1** (`spring-ai-starter-mcp-server-webmvc`), exposing standard MCP tools with safety annotations, progressive **Workshop Labs** (`labs/`), an interactive **D20 Dice Roller MCP App** (SEP-1865), an **`arcane-smithing` Agent Skill** (`skill://` resources + `.agents/skills/`), and a **`dungeon-master` Custom Agent**.
 
-> **Workshop Attendees:** During the session you will create **your own repository** via [Spring Initializr (`start.spring.io`)](https://start.spring.io) and work through the hands-on labs there. Use this repo as your **reference implementation and answer key**—start at **[`labs/README.md`](labs/README.md)**!
+> **Workshop Attendees:** During the session you will create **your own repository** via [Spring Initializr (`start.spring.io`)](https://start.spring.io) *(or copy the offline [`starter/`](starter/) project if conference Wi-Fi is spotty)* and work through the hands-on labs there. Use this repo as your **reference implementation and answer key**—start at **[`labs/README.md`](labs/README.md)**!
 
-Presentation can be found here: [https://joshcastle.github.io/mcp-demo-app/](https://github.com/joshcastle/mcp-demo-app/blob/main/slides/slides.md)
+Presentation can be found here: [https://joshcastle.github.io/mcp-demo-app/](https://joshcastle.github.io/mcp-demo-app/) *(Markdown source: [`slides/slides.md`](slides/slides.md))*
 
 ---
 
@@ -13,8 +13,7 @@ Presentation can be found here: [https://joshcastle.github.io/mcp-demo-app/](htt
 > **Attending the workshop?** See the full **[Attendee Prerequisites & Setup Guide](PREREQUISITES.md)** for installation links, verification commands, and pre-class dependency caching steps.
 
 - **Java 21+** (project targets Java 21)
-- **Node.js 20+ & npm** *(required for MCP Inspector and rebuilding the `ui/` MCP App frontend)*
-- **Node.js 22.22+ & npm** *(for running, building, or exporting the `slides/` Slidev deck)*
+- **Node.js 20+ (22 LTS recommended) & npm** *(required for MCP Inspector, rebuilding `ui/`, or running `slides/`)*
 
 ---
 

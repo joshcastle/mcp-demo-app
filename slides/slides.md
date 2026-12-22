@@ -166,20 +166,20 @@ Room Pulse Part 2 (2 mins):
 <div class="grid grid-cols-5 gap-3 mt-6">
   <div v-click class="forge-card forge-card-amber flex flex-col justify-between">
     <div>
-      <div class="text-xs font-mono text-amber-400 mb-1">0:00 – 0:30</div>
+      <div class="text-xs font-mono text-amber-400 mb-1">0:00 – 0:35</div>
       <div class="font-bold text-slate-100 text-sm mb-2">1. Protocol &amp; Handshake</div>
       <p class="!text-xs !text-slate-400 !leading-snug">MCP fundamentals, JSON-RPC handshake, core primitives, and MCP Inspector.</p>
     </div>
-    <div class="text-[11px] font-mono text-amber-300/80 mt-3 pt-2 border-t border-slate-700/60">30 min</div>
+    <div class="text-[11px] font-mono text-amber-300/80 mt-3 pt-2 border-t border-slate-700/60">35 min</div>
   </div>
 
   <div v-click class="forge-card forge-card-cyan flex flex-col justify-between">
     <div>
-      <div class="text-xs font-mono text-sky-400 mb-1">0:30 – 1:25</div>
+      <div class="text-xs font-mono text-sky-400 mb-1">0:35 – 1:25</div>
       <div class="font-bold text-slate-100 text-sm mb-2">2. Spring AI MCP Server</div>
-      <p class="!text-xs !text-slate-400 !leading-snug">STDIO vs. Streamable HTTP, declarative <code>@McpTool</code>, and Labs 1–4.</p>
+      <p class="!text-xs !text-slate-400 !leading-snug">STDIO vs. Streamable HTTP, declarative <code>@McpTool</code>, validation &amp; Labs 1–4.</p>
     </div>
-    <div class="text-[11px] font-mono text-sky-300/80 mt-3 pt-2 border-t border-slate-700/60">55 min + 15m break</div>
+    <div class="text-[11px] font-mono text-sky-300/80 mt-3 pt-2 border-t border-slate-700/60">50 min + 15m break</div>
   </div>
 
   <div v-click class="forge-card forge-card-rose flex flex-col justify-between">
@@ -193,25 +193,25 @@ Room Pulse Part 2 (2 mins):
 
   <div v-click class="forge-card forge-card-violet flex flex-col justify-between">
     <div>
-      <div class="text-xs font-mono text-violet-400 mb-1">2:25 – 3:00</div>
+      <div class="text-xs font-mono text-violet-400 mb-1">2:25 – 2:55</div>
       <div class="font-bold text-slate-100 text-sm mb-2">4. Interactive MCP Apps</div>
-      <p class="!text-xs !text-slate-400 !leading-snug">Upgrade <code>roll_d20</code> into a visual <code>ui://</code> MCP App iteratively (Lab 6).</p>
+      <p class="!text-xs !text-slate-400 !leading-snug">Upgrade <code>roll_d20</code> into a visual <code>ui://</code> MCP App in 2 checkpoints (Lab 6).</p>
     </div>
-    <div class="text-[11px] font-mono text-violet-300/80 mt-3 pt-2 border-t border-slate-700/60">35 min</div>
+    <div class="text-[11px] font-mono text-violet-300/80 mt-3 pt-2 border-t border-slate-700/60">30 min</div>
   </div>
 
   <div v-click class="forge-card forge-card-emerald flex flex-col justify-between">
     <div>
-      <div class="text-xs font-mono text-emerald-400 mb-1">3:00 – 4:00</div>
+      <div class="text-xs font-mono text-emerald-400 mb-1">2:55 – 3:45</div>
       <div class="font-bold text-slate-100 text-sm mb-2">5. Steering &amp; Plugins</div>
       <p class="!text-xs !text-slate-400 !leading-snug">Connect hosts, tweak Instructions, Skills &amp; Agents (Lab 7), and Plugins.</p>
     </div>
-    <div class="text-[11px] font-mono text-emerald-300/80 mt-3 pt-2 border-t border-slate-700/60">60 min</div>
+    <div class="text-[11px] font-mono text-emerald-300/80 mt-3 pt-2 border-t border-slate-700/60">50 min + 15m buffer</div>
   </div>
 </div>
 
 <!--
-Walk quickly through the 4-hour arc (240 minutes total including a 15-min break).
+Walk quickly through the 4-hour arc (240 minutes total including a 15-min break and a dedicated 15-min Q&A/overflow buffer at 3:45–4:00).
 Highlight that we start at the wire protocol level before writing any Java, then build a real Spring AI server (Labs 1–4), harden it (Lab 5), upgrade `roll_d20` into a visual MCP App (Lab 6), and finish by arming and steering agents with instructions, skills, custom agents (Lab 7), and plugin packaging.
 -->
 
@@ -219,7 +219,7 @@ Highlight that we start at the wire protocol level before writing any Java, then
 layout: section
 ---
 
-<div class="forge-pill">Module 1 · 0:00 – 0:30</div>
+<div class="forge-pill">Module 1 · 0:00 – 0:35</div>
 
 # The Protocol &amp; Handshake
 
@@ -228,9 +228,9 @@ layout: section
 </p>
 
 <!--
-Module 1 (30 mins):
-- 10 mins opening & framing (USB-C metaphor, customization layers)
-- 20 mins live guided walkthrough with MCP Inspector against @modelcontextprotocol/server-everything
+Module 1 (35 mins):
+- 12 mins opening & framing (Room pulse, USB-C metaphor, customization layers)
+- 23 mins live guided walkthrough with MCP Inspector against @modelcontextprotocol/server-everything
 -->
 
 ---
@@ -502,7 +502,7 @@ Contrast who controls each primitive:
 
 ---
 
-<div class="forge-pill forge-pill-emerald">Guided Walkthrough · 20 Mins</div>
+<div class="forge-pill forge-pill-emerald">Guided Walkthrough · 23 Mins</div>
 
 # MCP Inspector: Test With Zero LLM Tokens
 
@@ -512,7 +512,7 @@ Before writing any Java, start the official reference server over **Streamable H
 # Terminal 1: start reference server (http://127.0.0.1:3001/mcp)
 npx -y @modelcontextprotocol/server-everything streamableHttp
 
-# Terminal 2: launch MCP Inspector → Transport: Streamable HTTP → http://127.0.0.1:3001/mcp
+# Terminal 2: launch MCP Inspector → open exact terminal URL (with auth token) → http://127.0.0.1:3001/mcp
 npx @modelcontextprotocol/inspector
 ```
 
@@ -551,7 +551,7 @@ Walk through:
 layout: section
 ---
 
-<div class="forge-pill forge-pill-cyan">Module 2 · 0:30 – 1:25</div>
+<div class="forge-pill forge-pill-cyan">Module 2 · 0:35 – 1:25</div>
 
 # Forging a Spring AI MCP Server
 
@@ -560,10 +560,10 @@ layout: section
 </p>
 
 <!--
-Module 2 (55 mins):
-- 2.1 Project Setup & Architecture Tour (15 mins) — Spring Initializr (`start.spring.io`)
-- 2.2 Transport Modes: STDIO vs Streamable HTTP (10 mins)
-- 2.3 Walkthrough (Generic Tools + Security Gap) & Hands-On Labs 1–4 (`labs/lab-01` → `labs/lab-04`) (30 mins)
+Module 2 (50 mins):
+- 2.1 Transport Modes: STDIO vs Streamable HTTP (10 mins)
+- 2.2 Project Setup & Architecture Tour (10 mins) — Spring Initializr (`start.spring.io`) or offline `starter/` fallback
+- 2.3 Walkthrough (Generic Tools + Validation + Security Gap) & Hands-On Labs 1–4 (`labs/lab-01` → `labs/lab-04`, combining Labs 2 & 3 into one restart cycle) (30 mins)
 Followed by a 15-min break (1:25 – 1:40).
 -->
 
@@ -579,14 +579,12 @@ Followed by a 15-min break (1:25 – 1:40).
 | **Spring AI Starter** | `spring-ai-starter-mcp-server` | `spring-ai-starter-mcp-server-webmvc` |
 | **Best For** | Local CLI tools, desktop hosts, single-user dev | Shared team services, microservices, gateways |
 
-<div class="grid grid-cols-2 gap-4 mt-5">
-  <div v-click class="forge-callout forge-callout-rose">
-    <strong>Why We Demo HTTP Today:</strong> STDIO reserves <code>stdout</code> for JSON-RPC and relies on host process cleanup (which can leave orphaned processes in dev tools). Streamable HTTP keeps lifecycles clean.
-  </div>
+<div v-click class="forge-callout forge-callout-rose mt-5">
+  <strong>Why We Demo HTTP Today:</strong> STDIO reserves <code>stdout</code> for JSON-RPC and relies on host process cleanup (which can leave orphaned processes in dev tools). Streamable HTTP keeps lifecycles clean.
 </div>
 
 <!--
-Module 2.2 (10 mins):
+Module 2.1 (10 mins):
 Keep STDIO as a conceptual discussion — explain when you'd choose it (local desktop/CLI tools) and its two gotchas (stdout reserved for JSON-RPC + child process lifecycle/orphan risks).
 All live labs run over Streamable HTTP.
 Point out the Spring WebMVC + Tomcat nuance documented in README.md:
@@ -610,15 +608,15 @@ layout: two-cols-header
 
 <div v-click="1" class="forge-card forge-card-cyan !py-2.5 !px-3.5 space-y-2.5">
   <div>
-    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Keep Defaults (Customize Metadata)</div>
+    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Keep Defaults (or Copy Offline <code>starter/</code>)</div>
     <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-200">
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Maven</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java</span>
-      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Spring Boot 4.2.1</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Spring Boot 4.2.0</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Jar</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java 21</span>
     </div>
-    <p class="!text-[11px] !text-slate-400 !mt-1 !mb-0">Update Group, Artifact, and Name metadata as you'd like.</p>
+    <p class="!text-[11px] !text-slate-400 !mt-1 !mb-0">Tip: Group <code>com.codemash.workshop.mcp</code> / Artifact <code>demo_server</code> matches lab snapshots verbatim — or copy <code>starter/</code> offline!</p>
   </div>
 
   <div class="pt-2 border-t border-slate-700/60">
@@ -644,7 +642,7 @@ spring:
       server:
         name: the_tool_forge
         version: 1.0.0
-        protocol: STATELESS # or STREAMABLE
+        protocol: STATELESS # self-contained HTTP POST (no sticky SSE)
         capabilities:
           prompt: false
           resource: false   # enable in Module 4 (Lab 6)
@@ -653,20 +651,18 @@ spring:
 </div>
 
 <div v-click="3" class="forge-callout mt-2.5 !py-2 !px-3 !text-xs">
-  <strong>Least Capabilities:</strong> Turn off <code>prompt</code> and <code>resource</code> when your server only exposes tools — don't advertise empty primitives.
+  <strong>Clean Config &amp; Least Capabilities:</strong> Delete <code>application.properties</code> when adding <code>application.yaml</code>, and disable unused <code>prompt</code>/<code>resource</code> primitives.
 </div>
 <div v-click="4" class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
-  <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> → MCP Inspector (<strong>Streamable HTTP</strong>) → <code>http://127.0.0.1:8080/mcp</code>
+  <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> <em>(or <code>-o</code> offline)</em> → MCP Inspector → <code>http://127.0.0.1:8080/mcp</code>
 </div>
 <!--
-Module 2.1 & 2.3 setup tour:
-- Open https://start.spring.io together and walk through generating each attendee's own workshop project:
-  - Leave defaults: Maven, Java, Spring Boot 4.2.1, Packaging Jar, Java 21. Update Project Metadata as desired.
-  - Add Dependencies: "Spring Web" (servlet-based Spring MVC stack) and "Model Context Protocol Server" (Spring AI's MCP server starter).
-- Remind attendees: `mcp-demo-app` (`labs/`) is our reference guide and answer key; they do all hands-on coding in their own generated project.
-- Unzip, open in IDE, and replace `application.properties` with `application.yaml`.
-- Show explicitly turning off unused capabilities (`prompt: false`, `resource: false`) — foreshadowing flipping `resource: true` when we build our MCP App in Module 4 (Lab 6).
-- Start Spring Boot (`./mvnw spring-boot:run`) and connect MCP Inspector over Streamable HTTP (`http://127.0.0.1:8080/mcp`).
+Module 2.2 setup tour (10 mins):
+- Open https://start.spring.io together for a quick walkthrough — or let attendees on slow Wi-Fi copy `starter/` (`cp -r starter ../my-tool-forge`) which already matches `pom.xml` (Spring Boot 4.2.0 + Spring AI 2.1.0) and has `application.yaml` ready!
+- If using `start.spring.io`, recommend Group `com.codemash.workshop.mcp` / Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim (if they pick their own package, remind them to keep their own `package` line when peeking!).
+- Remind attendees using `start.spring.io` to delete `application.properties` when creating `application.yaml`.
+- Plain-English `STATELESS` explanation: each HTTP POST is self-contained with no sticky SSE session — avoids Tomcat hangs and scales cleanly.
+- Start Spring Boot (`./mvnw spring-boot:run` or `./mvnw -o spring-boot:run` offline) and connect MCP Inspector over Streamable HTTP (`http://127.0.0.1:8080/mcp`).
 -->
 
 ---
@@ -701,6 +697,9 @@ public class DemoTools {
              description = "Greets a user by name.")
     public String greetUser(
         @McpToolParam(description = "User's name", required = true) String name) {
+        if (name == null || name.isBlank()) {
+            return "Error: name cannot be blank. Please provide a name.";
+        }
         return "Hello, " + name + "!";
     }
 }
@@ -713,6 +712,9 @@ public class DemoTools {
              description = "Greets a user by name.")
     public String greetUser(
         @McpToolParam(description = "User's name", required = true) String name) {
+        if (name == null || name.isBlank()) {
+            return "Error: name cannot be blank. Please provide a name.";
+        }
         return "Hello, " + name + "!";
     }
 
@@ -726,16 +728,16 @@ public class DemoTools {
 ````
 
 <div v-click class="forge-callout mt-3 !text-xs">
-  <strong>Your Turn — Labs 1–3 (<code>labs/</code>):</strong> Build <code>welcome_to_the_forge</code> (Lab 1), <code>forge_weapon</code> (Lab 2), and a basic <code>roll_d20</code> tool (Lab 3) in your own repo — then verify each in <strong>MCP Inspector</strong>!
+  <strong>Your Turn — Labs 1–3 (<code>labs/</code>):</strong> Build <code>welcome_to_the_forge</code> (Lab 1), <code>forge_weapon</code> with input validation (Lab 2), and <code>roll_d20</code> (Lab 3) — combine Labs 2 &amp; 3 into one restart &amp; verify in <strong>MCP Inspector</strong>!
 </div>
 
 <!--
 Module 2.3 Walkthrough & Hands-On Labs 1–3:
 Walk through the 3 generic patterns with magic-move before revealing the lab prompt:
 - Initial: `hello_world` — zero-parameter `@McpTool` inside a Spring `@Service`.
-- Click 1: `greet_user` — adding `@McpToolParam` so Spring AI reflects Java types & descriptions into JSON Schema.
+- Click 1: `greet_user` — adding `@McpToolParam` so Spring AI reflects Java types & descriptions into JSON Schema. Point out the 3-line blank check: `@McpToolParam` descriptions are hints for the LLM, NOT enforcement — always validate inputs server-side and return an actionable error message so the LLM can self-correct!
 - Click 2: `generate_random_number` — returning a real random `int` from Java instead of letting an LLM guess.
-- Click 3: Reveals "Your Turn — Labs 1–3" pointing attendees to `labs/lab-01-welcome-to-the-forge`, `labs/lab-02-forge-weapon`, and `labs/lab-03-roll-d20` (with `solution/` snapshots if they want to peek).
+- Click 3: Reveals "Your Turn — Labs 1–3" pointing attendees to `labs/lab-01-welcome-to-the-forge`, `labs/lab-02-forge-weapon`, and `labs/lab-03-roll-d20` (noting they can combine Labs 2 & 3 into a single Spring Boot restart to save time).
 -->
 
 ---
@@ -1192,18 +1194,18 @@ Module 3.2 Governance Discussion (20 mins):
 layout: section
 ---
 
-<div class="forge-pill forge-pill-violet">Module 4 · 2:25 – 3:00</div>
+<div class="forge-pill forge-pill-violet">Module 4 · 2:25 – 2:55</div>
 
 # Interactive MCP Apps (SEP-1865)
 
 <p class="!text-lg !text-slate-300 mt-3 max-w-2xl mx-auto text-center">
-  Upgrading Lab 3's plain <code>roll_d20</code> tool into a sandboxed interactive UI (<code>ui://</code>) rendered right inside the chat host — iteratively, one protocol concept at a time.
+  Upgrading Lab 3's plain <code>roll_d20</code> tool into a sandboxed interactive UI (<code>ui://</code>) rendered right inside the chat host — in 2 fast, Inspector-verified checkpoints.
 </p>
 
 <!--
-Module 4 (35 mins):
+Module 4 (30 mins):
 - 4.1 MCP Apps Architecture & End-to-End Execution Flow (10 mins)
-- 4.2 Hands-On Lab 6 (`labs/lab-06-d20-mcp-app`): 4 iterative steps upgrading `roll_d20` with copy-paste snippets and Inspector checkpoints (25 mins)
+- 4.2 Hands-On Lab 6 (`labs/lab-06-d20-mcp-app`): 4 protocol steps grouped into 2 fast Inspector checkpoints (20 mins)
 Note why we do MCP Apps BEFORE Module 5 (Agent Steering):
 1. Every step can be audited deterministically in MCP Inspector without needing LLM tokens.
 2. When attendees wire up Instructions, Skills, and the Dungeon Master agent in Module 5 (Lab 7), their visual D20 roller is ALREADY working and pops up live during the crafting ritual!
@@ -1306,62 +1308,51 @@ Walk through the sequence diagram, then give a 60-second teaser of the finished 
 
 ---
 
-<div class="forge-pill forge-pill-emerald">Hands-On · Lab 6 (25 Mins)</div>
+<div class="forge-pill forge-pill-emerald">Hands-On · Lab 6 (20 Mins)</div>
 
-# Lab 6: Build the D20 MCP App in 4 Iterative Steps
+# Lab 6: Build the D20 MCP App in 2 Checkpoints
 
-Follow **`labs/lab-06-d20-mcp-app/README.md`** using the copy-paste snippets and verify **every step** in **MCP Inspector** *(zero npm/frontend build required)*:
+Follow **`labs/lab-06-d20-mcp-app/README.md`** using copy-paste snippets and verify in **MCP Inspector** *(zero npm build required)*:
 
 <div class="grid grid-cols-2 gap-3.5 mt-3">
   <div v-click class="forge-card forge-card-amber !py-2.5 !px-3.5">
     <div class="flex items-center justify-between mb-1">
-      <span class="font-bold text-sm text-amber-300">Step 1 · Advertise Resources</span>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">application.yaml</span>
+      <span class="font-bold text-sm text-amber-300">Checkpoint A · Steps 1 &amp; 2</span>
+      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Restart #1</span>
     </div>
-    <p class="!text-xs !text-slate-300 !m-0">Flip <code>capabilities.resource: true</code>. Reconnect Inspector and confirm <code>resources</code> appears in the <code>initialize</code> handshake.</p>
-  </div>
-
-  <div v-click class="forge-card forge-card-cyan !py-2.5 !px-3.5">
-    <div class="flex items-center justify-between mb-1">
-      <span class="font-bold text-sm text-sky-300">Step 2 · Dual Output</span>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">DiceTools.java</span>
-    </div>
-    <p class="!text-xs !text-slate-300 !m-0">Upgrade <code>rollD20()</code> to return <code>CallToolResult</code> with text <code>content</code> + JSON <code>structuredContent</code>. Verify both in <code>tools/call</code>.</p>
+    <p class="!text-xs !text-slate-300 !m-0">Flip <code>capabilities.resource: true</code> in <code>application.yaml</code> and upgrade <code>rollD20()</code> to return <code>CallToolResult</code> (text + <code>structuredContent</code>). Verify both in Inspector.</p>
   </div>
 
   <div v-click class="forge-card forge-card-violet !py-2.5 !px-3.5">
     <div class="flex items-center justify-between mb-1">
-      <span class="font-bold text-sm text-violet-300">Step 3 · Serve <code>ui://</code> Resource</span>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/15 text-violet-300">d20-app.html</span>
+      <span class="font-bold text-sm text-violet-300">Checkpoint B · Steps 3 &amp; 4</span>
+      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/15 text-violet-300">Restart #2</span>
     </div>
-    <p class="!text-xs !text-slate-300 !m-0">Copy pre-built <code>d20-app.html</code> into <code>static/</code> and add <code>@McpResource("ui://dice/d20.html")</code>. Verify HTML loads in Inspector's <strong>Resources</strong> tab.</p>
-  </div>
-
-  <div v-click class="forge-card forge-card-emerald !py-2.5 !px-3.5">
-    <div class="flex items-center justify-between mb-1">
-      <span class="font-bold text-sm text-emerald-300">Step 4 · Bind Tool ↔ UI</span>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">MetaProvider</span>
-    </div>
-    <p class="!text-xs !text-slate-300 !m-0">Wire <code>D20ToolMetaProvider</code> onto <code>@McpTool</code>. Confirm <code>_meta.ui.resourceUri</code> appears on <code>roll_d20</code> in <code>tools/list</code>!</p>
+    <p class="!text-xs !text-slate-300 !m-0">Copy <code>d20-app.html</code> into <code>static/</code>, expose <code>@McpResource("ui://dice/d20.html")</code>, and wire <code>D20ToolMetaProvider</code>. Verify <strong>Resources</strong> + <code>_meta.ui.resourceUri</code> in Inspector!</p>
   </div>
 </div>
 
-<div v-click class="forge-callout forge-callout-cyan mt-3.5 !text-xs">
-  <strong>Checkpoint &amp; Peek:</strong> All snippets + cumulative files live in <code>labs/lab-06-d20-mcp-app/</code> (<code>solution/</code>). In Module 5, we'll watch this exact visual D20 card fire inside our agent workflows!
+<div v-click class="forge-callout mt-3 !text-xs">
+  <strong>Focus on MCP, Not Java Plumbing:</strong> Copy-paste <code>getD20AppHtml()</code> and the <code>MetaProvider</code> inner classes (Java annotations can't hold nested JSON maps) — keep your eyes on <code>ui://dice/d20.html</code>, <code>text/html;profile=mcp-app</code>, and <code>"resourceUri"</code>.
+</div>
+
+<div v-click class="forge-callout forge-callout-cyan mt-2.5 !text-xs">
+  <strong>Answer Key:</strong> All snippets + cumulative files live in <code>labs/lab-06-d20-mcp-app/</code> (<code>solution/</code>). Next in Module 5, we'll watch this exact visual D20 card fire inside our agent workflows!
 </div>
 
 <!--
-Module 4.2 Hands-On Lab 6 (25 mins):
-- Encourage attendees to resist jumping straight to `solution/` — doing the 4 tiny copy-paste steps and checking MCP Inspector after EACH step takes only ~15–20 mins and locks in the mental model of how Capabilities, Dual Output, `ui://` Resources, and `_meta.ui` click together!
+Module 4.2 Hands-On Lab 6 (20 mins):
+- Grouping the 4 protocol concepts into 2 fast restart checkpoints cuts Spring Boot restart fatigue in half while locking in Capabilities, Dual Output, `ui://` Resources, and `_meta.ui`.
+- Explicitly reassure non-Java attendees: copy-paste the `getD20AppHtml()` I/O helper and `MetaProvider` inner classes—they are just Spring AI's Java plumbing for supplying `_meta` JSON!
 - Remind them to keep their class named `DiceTools.java` (so they evolve their existing bean in place without duplicate `roll_d20` tools).
-- Walk the room to check Step 3 (`static/d20-app.html` path) and Step 4 (`_meta.ui.resourceUri` in `tools/list`).
+- Walk the room to check `static/d20-app.html` path and `_meta.ui.resourceUri` in `tools/list`.
 -->
 
 ---
 layout: section
 ---
 
-<div class="forge-pill forge-pill-emerald">Module 5 · 3:00 – 4:00</div>
+<div class="forge-pill forge-pill-emerald">Module 5 · 2:55 – 3:45</div>
 
 # Arming Agents, Reliable Steering &amp; Plugins
 
@@ -1370,10 +1361,11 @@ layout: section
 </p>
 
 <!--
-Module 5 (60 mins):
+Module 5 (50 mins + 15m Q&A/overflow buffer at 3:45–4:00):
 - 5.1 Wiring the Server to an Agent Host & Baseline Test (10 mins)
-- 5.2 Steering Concepts & Hands-On Lab 7 (`labs/lab-07-instructions-skills-agents`): Copy-Paste & Tweak Instructions, Skills & Custom Agents (35 mins — flexible time-saver tracks built in!)
-- 5.3 Unified Architecture, Bonus Plugin Packaging & Wrap-Up Q&A (15 mins)
+- 5.2 Steering Concepts & Hands-On Lab 7 (`labs/lab-07-instructions-skills-agents`): Copy-Paste & Tweak Instructions, Skills & Custom Agents (30 mins — flexible time-saver tracks built in!)
+- 5.3 Unified Architecture, Bonus Plugin Packaging & Wrap-Up (10 mins)
+- 3:45 – 4:00: Dedicated 15-min Buffer & Open Q&A
 -->
 
 ---
@@ -1424,7 +1416,7 @@ layout: two-cols-header
     <li>Or it invents invalid arguments / skips <code>roll_d20</code> &amp; safety checks.</li>
   </ul>
   <div class="text-xs text-amber-300/90 pt-2 border-t border-slate-700/60">
-    Exposing tools isn't enough — you still have to steer the agent on <em>when</em> to use them.
+    <strong>Layer 0 of Steering:</strong> Crisp, non-overlapping <code>@McpTool</code> &amp; <code>@McpToolParam</code> descriptions come first — next we layer on Instructions, Skills, and Custom Agents.
   </div>
 </div>
 
@@ -1433,6 +1425,7 @@ Module 5.1 (10 mins):
 Have attendees connect VS Code (`.vscode/mcp.json`) or Antigravity (`mcp_config.json`) to their running Lab 6 Spring Boot server.
 Run the baseline prompt: "I need gear for a dragon fight".
 Observe whether the agent calls `forge_weapon` or just writes generic D&D advice in prose.
+Bridge Modules 2 and 5: remind the room that Layer 0 of Steering is clear `@McpTool` / `@McpToolParam` descriptions and distinct tool names — before adding `AGENTS.md`, Skills, and Custom Agents!
 (Also a fun moment: anyone can prompt "Roll a d20" right now to see their Lab 6 visual D20 MCP App live in their host!)
 -->
 
@@ -1616,12 +1609,13 @@ the-tool-forge/
   </div>
 
   <div v-click class="forge-callout !text-xs">
-    <strong>Tip:</strong> Namespace plugin MCP server names (e.g., <code>the-tool-forge-mcp</code>) to avoid collisions across teams.
+    <strong>Host-Agnostic Concept:</strong> This layout shows Antigravity's plugin format (<code>plugin.json</code>); other AI hosts use their own packaging formats for the exact same universal layers (MCP server, skills, agents, rules).
   </div>
 </div>
 
 <!--
 Bonus Section from the runbook (5 mins or Q&A reference):
+Clarify that `plugin.json` / `~/.gemini/config/plugins/` is Antigravity's plugin convention, while other hosts (Claude Code plugins, VS Code extension packs/bundles, etc.) have their own packaging conventions for the same underlying layers.
 Show `ForgeSkillResources.java` serving `skill://arcane-smithing/SKILL.md` next to `ui://dice/d20.html` in MCP Inspector's Resources tab!
 Mention that `mcp_config.json` points cleanly at Streamable HTTP (`http://127.0.0.1:8080/mcp`), and can also reference a bundled local executable via `${PLUGIN_ROOT}` when needed.
 -->

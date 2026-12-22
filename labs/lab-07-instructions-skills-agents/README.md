@@ -64,7 +64,8 @@ I need gear for a dragon fight
 **Observe what happens (Tool Dilution):**
 - Does the agent just reply with generic fantasy prose instead of calling `forge_weapon`?
 - Even if it calls `forge_weapon`, did it invent an `enchantmentBonus` out of thin air instead of rolling `roll_d20`?
-- **Takeaway:** Exposing MCP tools gives the agent *capability*, not *judgment*. Now let's steer it intentionally!
+- **Takeaway:** Exposing MCP tools gives the agent *capability*, not *judgment*.
+- **Layer 0 of Steering:** Crisp, non-overlapping `@McpTool` and `@McpToolParam` descriptions are your *first* steering lever (you already wrote those in Labs 1–5!). Now let's layer on **Instructions**, **Skills**, and **Custom Agents** to steer behavior reliably!
 
 ---
 

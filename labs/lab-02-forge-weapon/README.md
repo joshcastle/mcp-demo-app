@@ -25,8 +25,14 @@ Open **`src/main/java/<your-base-package>/tools/ArsenalTools.java`** *(e.g., `sr
      - `description`: `"Enchantment bonus from 0 to 3"`
      - `required`: `true`
 - **Return Type:** `String`
-- **Behavior:** Return a formatted confirmation string including both inputs, for example:
-  `"Weapon forged with mithril and enchantment bonus 2"`
+- **Behavior:**
+  1. **Validate inputs server-side** and return a clear, actionable error message so the LLM can self-correct:
+     - Reject blank `baseMaterial` (e.g., `"Error: baseMaterial cannot be blank. Please provide a material such as steel, mithril, or adamantine."`).
+     - Reject `enchantmentBonus < 0` or `enchantmentBonus > 3` (e.g., `"Error: enchantmentBonus 99 is out of range. Please retry with a value between 0 and 3."`).
+  2. Otherwise, return a formatted confirmation string including both inputs, for example:
+     `"Weapon forged with mithril and enchantment bonus 2"`
+
+> **MCP Best Practice:** `@McpToolParam` descriptions are hints for the LLM, **not** server-side enforcement! Validating inputs and returning descriptive error text lets an agent recover gracefully instead of silently accepting bad data or crashing.
 
 ---
 
@@ -39,7 +45,9 @@ Open **`src/main/java/<your-base-package>/tools/ArsenalTools.java`** *(e.g., `sr
    - `baseMaterial` should appear as type `string` in `required`.
    - `enchantmentBonus` should appear as type `integer` in `required`.
    - Both parameter descriptions from `@McpToolParam` should appear in the schema — this is the exact metadata an LLM reads when deciding what arguments to pass!
-5. Invoke `forge_weapon` with `baseMaterial = "mithril"` and `enchantmentBonus = 2` and verify the output.
+5. Invoke `forge_weapon` twice:
+   - **Valid call:** `baseMaterial = "mithril"`, `enchantmentBonus = 2` → returns the forged confirmation.
+   - **Out-of-range call:** `baseMaterial = "mithril"`, `enchantmentBonus = 99` → returns your clear self-correction error message!
 
 ---
 

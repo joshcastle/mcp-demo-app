@@ -14,18 +14,21 @@ Every adventurer entering **The Tool Forge** needs a proper greeting from the Fo
 ## Prerequisites
 
 Make sure you have already generated your Spring Boot project from [start.spring.io](https://start.spring.io) with:
-- **Project:** Maven | **Language:** Java | **Java:** 21 | **Spring Boot:** 4.2.x
+- **Project:** Maven | **Language:** Java | **Java:** 21 | **Spring Boot:** 4.2.0 *(or current 4.2.x)*
+- **Recommended Metadata:** Group `com.codemash.workshop.mcp`, Artifact `demo_server` *(matches the `solution/` package verbatim)*
 - **Dependencies:** `Spring Web` and `Model Context Protocol Server` (`spring-ai-starter-mcp-server-webmvc`)
+
+> **Offline / Spotty Wi-Fi Fallback:** You can skip `start.spring.io` and copy [`starter/`](../../starter/) into your own folder (e.g., `cp -r starter ../my-tool-forge`)—it already has the exact pre-cached dependencies and `application.yaml` ready to go!
 
 ---
 
 ## Requirements
 
 ### 1. Configure the MCP Server (`src/main/resources/application.yaml`)
-Replace `src/main/resources/application.properties` with `src/main/resources/application.yaml` and configure:
+If your project came from Spring Initializr, **delete `src/main/resources/application.properties`** and create `src/main/resources/application.yaml` *(if using `starter/`, simply edit its existing `application.yaml`)* with:
 - Server name: `the_tool_forge`
 - Server version: `1.0.0`
-- Protocol: `STATELESS` *(Streamable HTTP mode without open SSE hangs on Tomcat WebMVC)*
+- Protocol: `STATELESS` *(each HTTP `POST` is self-contained with no sticky SSE session—avoiding Tomcat hangs and making local dev and scaling simple)*
 - Capabilities: explicitly disable unused primitives (`prompt: false`, `resource: false`) so your server only advertises **Tools**.
 
 ### 2. Create `ArsenalTools` and the `welcome_to_the_forge` Tool
@@ -40,7 +43,7 @@ Add a method annotated with `@McpTool`:
 - **Parameters:** None (`()`)
 - **Return Type:** `String`
 - **Behavior:** Return a welcoming message such as:
-  `"Welcome to the Forge! This tool will help you get started with your modding journey."`
+  `"Welcome to the Forge! This tool will help you get started with your forging journey."`
 
 ---
 
@@ -58,7 +61,7 @@ Add a method annotated with `@McpTool`:
    ```bash
    npx @modelcontextprotocol/inspector
    ```
-3. In the Inspector UI:
+3. Open the **exact `http://localhost:6274/...` URL printed in your terminal** *(including any `MCP_PROXY_AUTH_TOKEN` query parameter)* if it doesn't auto open, and in the Inspector UI:
    - Set **Transport Type** to **Streamable HTTP**.
    - Set **URL** to `http://127.0.0.1:8080/mcp`.
    - Click **Connect**.

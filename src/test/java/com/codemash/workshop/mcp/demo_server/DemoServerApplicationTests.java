@@ -75,6 +75,16 @@ class DemoServerApplicationTests {
 		assertThat(rollCall).contains("Rolled a d20:");
 		assertThat(rollCall).contains("\"structuredContent\"");
 		assertThat(rollCall).contains("\"sides\":20");
+
+		String forgeValid = mcpPost("""
+			{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"forge_weapon","arguments":{"baseMaterial":"mithril","enchantmentBonus":2}}}
+			""");
+		assertThat(forgeValid).contains("Weapon forged with mithril and enchantment bonus 2");
+
+		String forgeInvalid = mcpPost("""
+			{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"forge_weapon","arguments":{"baseMaterial":"mithril","enchantmentBonus":99}}}
+			""");
+		assertThat(forgeInvalid).contains("out of range");
 	}
 
 }

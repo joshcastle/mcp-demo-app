@@ -22,7 +22,7 @@ Open **`src/main/java/<your-base-package>/tools/ArsenalTools.java`** *(e.g., `sr
      - `description`: `"Artifact ID to destroy"`
      - `required`: `true`
 - **Return Type:** `String`
-- **Behavior:** Return a confirmation string including the destroyed ID, for example:
+- **Behavior:** Validate that `artifactId` is not blank (returning a helpful error message if empty), and otherwise return a confirmation string including the destroyed ID, for example:
   `"Artifact with ID CURSED-01 has been destroyed."`
 
 ---
