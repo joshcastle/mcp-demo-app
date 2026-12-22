@@ -71,9 +71,9 @@ Review the architectural trade-offs as a conceptual discussion **before** creati
 
 ### 2.2 Project Setup & Architecture Tour (10 mins)
 - Walk attendees through generating **their own** Spring Boot project at [`start.spring.io`](https://start.spring.io) *(Slide 14 — or have anyone on slow/offline conference Wi-Fi copy [`../starter/`](../starter/) via `cp -r starter ../my-tool-forge`, which uses the exact same pre-cached `pom.xml` and already has `application.yaml`!)*:
-  1. Keep defaults: **Maven**, **Java**, **Spring Boot 4.2.0** *(or current 4.2.x)*, **Jar**, **Java 21**. Recommend Group `com.codemash.workshop.mcp` and Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim *(remind anyone choosing a custom package to keep their own `package` line at line 1 when peeking at solutions!)*.
+  1. Explicitly select *(since `start.spring.io` remembers each attendee's last-used settings)*: **Project: Maven**, **Language: Java**, **Spring Boot: 4.2.0** *(or current 4.2.x)*, **Packaging: Jar**, **Configuration: YAML**, **Java: 25 (current LTS)**. Recommend Group `com.codemash.workshop.mcp` and Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim *(remind anyone choosing a custom package to keep their own `package` line at line 1 when peeking at solutions!)*.
   2. Add Dependencies: **Spring Web** (servlet-based Spring MVC stack) and **Model Context Protocol Server** (Spring AI's MCP server starter).
-  3. Generate, unzip, open in VS Code (with **Java Extension Pack** + **Spring Boot Extension Pack**) or IntelliJ IDEA, and **delete `application.properties`** when creating `application.yaml`.
+  3. Generate, unzip, and open in VS Code (with **Java Extension Pack** + **Spring Boot Extension Pack**) or IntelliJ IDEA. Selecting **Configuration: YAML** generates `application.yaml` directly *(if anyone accidentally left Properties selected, have them delete `application.properties` and create `application.yaml`)*.
 - Walk through `pom.xml`:
   - `spring-ai-bom` (2.1+)
   - `spring-ai-starter-mcp-server-webmvc` (for Streamable HTTP) vs. `spring-ai-starter-mcp-server` (for STDIO-only).
@@ -91,7 +91,7 @@ Walk through 4 simple, domain-neutral `@McpTool` examples so attendees grasp the
 **Part B — Attendee Hands-On Labs (The Tool Forge Theme):**
 Direct attendees to build their own Tool Forge tools incrementally in their Spring Initializr / `starter/` repo using the requirements and `solution/` peek snapshots in `labs/`:
 
-1. **[Lab 1: Welcome to the Forge](../labs/lab-01-welcome-to-the-forge/README.md)** — Delete `application.properties`, create `application.yaml` (`protocol: STATELESS`, `capabilities.prompt: false`, `capabilities.resource: false`), and create `welcome_to_the_forge` in `ArsenalTools.java`. Verify in MCP Inspector (`http://127.0.0.1:8080/mcp`).
+1. **[Lab 1: Welcome to the Forge](../labs/lab-01-welcome-to-the-forge/README.md)** — Edit `application.yaml` (`protocol: STATELESS`, `capabilities.prompt: false`, `capabilities.resource: false`), and create `welcome_to_the_forge` in `ArsenalTools.java`. Verify in MCP Inspector (`http://127.0.0.1:8080/mcp`).
 2. **[Lab 2: Forge Weapon](../labs/lab-02-forge-weapon/README.md) + [Lab 3: Roll d20](../labs/lab-03-roll-d20/README.md) *(Combined Restart Cycle)*** — Add `forge_weapon(String baseMaterial, int enchantmentBonus)` with `@McpToolParam` and server-side validation (`0`–`3` + non-blank material, returning clear self-correction errors), then add `roll_d20` in `DiceTools.java` returning a random `int` (`1`–`20`). Restart once and verify both tools in MCP Inspector (including testing an out-of-range `enchantmentBonus = 99`!).
 3. **[Lab 4: Destroy Artifact](../labs/lab-04-destroy-artifact/README.md)** — Add `destroy_artifact(String artifactId)` *(with blank check, but deliberately without `@McpAnnotations` yet)*, verify all 4 Forge tools in MCP Inspector, and end with the cliffhanger: *"Aside from prose, how would an MCP Host know `destroy_artifact` is dangerous while `welcome_to_the_forge` is harmless?"*
 
@@ -121,7 +121,7 @@ spring:
 
 ## Break & Environment Catch-Up (1:25 – 1:40 | 15 Mins)
 
-- **Instructor Action:** Walk the room to help anyone stuck on JDK 21 version mismatches, port `8080` conflicts, or Maven dependency downloads. Remind anyone behind schedule that they can copy from the cumulative snapshots in `labs/lab-01-welcome-to-the-forge/solution/` through `labs/lab-04-destroy-artifact/solution/` to stay synced.
+- **Instructor Action:** Walk the room to help anyone stuck on JDK 25 version mismatches, port `8080` conflicts, or Maven dependency downloads. Remind anyone behind schedule that they can copy from the cumulative snapshots in `labs/lab-01-welcome-to-the-forge/solution/` through `labs/lab-04-destroy-artifact/solution/` to stay synced.
 
 ---
 

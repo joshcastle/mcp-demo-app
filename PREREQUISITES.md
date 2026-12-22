@@ -3,7 +3,7 @@
 **Session:** *Forge Your Own AI Arsenal: Building, Testing, and Wielding Custom MCP Servers*  
 **Duration:** 4-Hour Hands-On Pre-Compiler Workshop
 
-**Please Note:** These instructions are very thorough to be helpful—do not be intimidated! You really just need a modern IDE ready for Java 21 development and the ability to run a Node package. An MCP-capable AI agent with credits/tokens is a nice-to-have bonus.
+**Please Note:** These instructions are very thorough to be helpful—do not be intimidated! You really just need a modern IDE ready for Java 25 (LTS) development and the ability to run a Node package. An MCP-capable AI agent with credits/tokens is a nice-to-have bonus.
 
 > **How you will work during class:** You will generate **your own Spring Boot project** via [Spring Initializr (`start.spring.io`)](https://start.spring.io) and build your MCP server there. If conference Wi-Fi is slow or unavailable, this repo also includes a ready-to-copy offline **[`starter/`](starter/)** project using the exact same pre-cached dependencies! Treat `mcp-demo-app` as your **reference guide and lab answer key** (see [`labs/`](labs/README.md)).
 
@@ -15,7 +15,7 @@
 
 | Tool | Minimum Version | Recommended | Why You Need It |
 | :--- | :--- | :--- | :--- |
-| **[Java JDK (Adoptium Temurin)](https://adoptium.net/temurin/releases/?version=21)** | **Java 21** | Java 21 LTS ([Temurin](https://adoptium.net/temurin/releases/?version=21), [Corretto](https://aws.amazon.com/corretto/), [Zulu](https://www.azul.com/downloads/?version=java-21-lts), or [Oracle](https://www.oracle.com/java/technologies/downloads/#java21)) | Compiles and runs the Spring Boot 4.2 + Spring AI 2.1 MCP server. *Must be a full JDK (`javac`), not a JRE.* |
+| **[Java JDK (Adoptium Temurin)](https://adoptium.net/temurin/releases/?version=25)** | **Java 25** | Java 25 LTS ([Temurin](https://adoptium.net/temurin/releases/?version=25), [Corretto](https://aws.amazon.com/corretto/), [Zulu](https://www.azul.com/downloads/?version=java-25-lts), or [Oracle](https://www.oracle.com/java/technologies/downloads/#java25)) | Compiles and runs the Spring Boot 4.2 + Spring AI 2.1 MCP server. *Must be a full JDK (`javac`), not a JRE.* |
 | **[Node.js & npm](https://nodejs.org/en/download)** | **Node 20+** | **Node 22 LTS** | Runs the official **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** and reference MCP server (`@modelcontextprotocol/server-everything`). |
 | **[Git](https://git-scm.com/downloads)** | Any recent version | Latest | Clones this reference & answer-key repository (`mcp-demo-app`) and tracks your own workshop project. |
 | **[Maven](https://maven.apache.org/download.cgi)** *(optional)* | **3.9+** | Bundled `./mvnw` wrapper | Projects from [Spring Initializr](https://start.spring.io) and this repo include the Maven Wrapper (`./mvnw` / `.\mvnw.cmd`), so a global Maven install is optional. |
@@ -40,13 +40,13 @@
 
 | Check | Command | What Good Output Looks Like |
 | :--- | :--- | :--- |
-| **Java Runtime** | `java -version` | `openjdk version "21.0.x"` (or newer, e.g., `24.x` / `25.x`) |
-| **Java Compiler (JDK)** | `javac -version` | `javac 21.0.x` (matches `java -version` — confirms full JDK, not JRE) |
-| **JDK Environment Var** | `echo "JAVA_HOME=$JAVA_HOME"` *(Win: `$env:JAVA_HOME`)* | Non-empty path pointing to your JDK 21+ install directory |
+| **Java Runtime** | `java -version` | `openjdk version "25.0.x"` (or newer, e.g., `26.x`) |
+| **Java Compiler (JDK)** | `javac -version` | `javac 25.0.x` (matches `java -version` — confirms full JDK, not JRE) |
+| **JDK Environment Var** | `echo "JAVA_HOME=$JAVA_HOME"` *(Win: `$env:JAVA_HOME`)* | Non-empty path pointing to your JDK 25+ install directory |
 | **Node.js** | `node -v` | `v20.x.x` or higher (`v22.x.x+` recommended) |
 | **npm & npx** | `npm -v` & `npx -v` *(Win: `npm.cmd` / `npx.cmd`)* | Version numbers (e.g., `10.x.x`) with no execution-policy errors |
 | **Git** | `git --version` | `git version 2.x.x` |
-| **Maven *(optional)*** | `mvn -v` | `Apache Maven 3.9.x` using Java `21+` *(optional if using `./mvnw`)* |
+| **Maven *(optional)*** | `mvn -v` | `Apache Maven 3.9.x` using Java `25+` *(optional if using `./mvnw`)* |
 
 ---
 
@@ -72,7 +72,7 @@ This downloads Spring Boot 4.2, Spring AI 2.1, and all transitive dependencies i
 .\mvnw.cmd test
 ```
 
-If you see **`BUILD SUCCESS`**, your Java 21 JDK, Maven cache, Spring Boot startup, and local HTTP loopback are all verified and ready to go!
+If you see **`BUILD SUCCESS`**, your Java 25 JDK, Maven cache, Spring Boot startup, and local HTTP loopback are all verified and ready to go!
 
 ### Step C: Pre-Cache MCP Inspector & Reference Server (`npx`)
 Pre-warm your npm cache so `npx` launches instantly during Module 1:
@@ -118,7 +118,7 @@ npx.cmd -y @modelcontextprotocol/server-everything streamableHttp
 
 ## 6. Night-Before Checklist
 
-- [ ] **Java 21+ JDK** installed (`java -version` and `javac -version` both >= 21, `JAVA_HOME` set)
+- [ ] **Java 25+ (LTS) JDK** installed (`java -version` and `javac -version` both >= 25, `JAVA_HOME` set)
 - [ ] **Node.js 20+** (22 LTS recommended) & **npm / npx** working
 - [ ] **Git** installed and reference repository cloned (`mcp-demo-app`)
 - [ ] **IDE ready** ([VS Code](https://code.visualstudio.com/) + Java & Spring Boot Extension Packs)

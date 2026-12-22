@@ -12,7 +12,7 @@ Presentation can be found here: [https://joshcastle.github.io/mcp-demo-app/](htt
 
 > **Attending the workshop?** See the full **[Attendee Prerequisites & Setup Guide](PREREQUISITES.md)** for installation links, verification commands, and pre-class dependency caching steps.
 
-- **Java 21+** (project targets Java 21)
+- **Java 25+ (current LTS)** (project targets Java 25)
 - **Node.js 20+ (22 LTS recommended) & npm** *(required for MCP Inspector, rebuilding `ui/`, or running `slides/`)*
 
 ---

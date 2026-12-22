@@ -13,8 +13,9 @@ Every adventurer entering **The Tool Forge** needs a proper greeting from the Fo
 
 ## Prerequisites
 
-Make sure you have already generated your Spring Boot project from [start.spring.io](https://start.spring.io) with:
-- **Project:** Maven | **Language:** Java | **Java:** 21 | **Spring Boot:** 4.2.0 *(or current 4.2.x)*
+Make sure you have already generated your Spring Boot project from [start.spring.io](https://start.spring.io) with these explicit selections *(Spring Initializr remembers your last-used settings, so double-check each one)*:
+- **Project:** Maven | **Language:** Java | **Spring Boot:** 4.2.0 *(or current 4.2.x)*
+- **Packaging:** Jar | **Configuration:** YAML | **Java:** 25 *(current LTS)*
 - **Recommended Metadata:** Group `com.codemash.workshop.mcp`, Artifact `demo_server` *(matches the `solution/` package verbatim)*
 - **Dependencies:** `Spring Web` and `Model Context Protocol Server` (`spring-ai-starter-mcp-server-webmvc`)
 
@@ -25,7 +26,7 @@ Make sure you have already generated your Spring Boot project from [start.spring
 ## Requirements
 
 ### 1. Configure the MCP Server (`src/main/resources/application.yaml`)
-If your project came from Spring Initializr, **delete `src/main/resources/application.properties`** and create `src/main/resources/application.yaml` *(if using `starter/`, simply edit its existing `application.yaml`)* with:
+Edit `src/main/resources/application.yaml` *(if you accidentally left **Configuration** set to `Properties` on Spring Initializr, delete `application.properties` and create `application.yaml` instead)* with:
 - Server name: `the_tool_forge`
 - Server version: `1.0.0`
 - Protocol: `STATELESS` *(each HTTP `POST` is self-contained with no sticky SSE session—avoiding Tomcat hangs and making local dev and scaling simple)*

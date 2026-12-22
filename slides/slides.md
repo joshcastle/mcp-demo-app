@@ -37,7 +37,7 @@ layout: cover
   </p>
 
   <div class="flex flex-wrap gap-3 text-xs font-mono text-slate-300">
-    <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80">Java 21 + Spring AI</span>
+    <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80">Java 25 LTS + Spring AI</span>
     <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80">MCP Inspector</span>
     <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80">Tool Safety &amp; Governance</span>
     <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80">MCP Apps (SEP-1865)</span>
@@ -50,7 +50,7 @@ Welcome everyone to "Forge Your Own AI Arsenal"!
 Pre-class reminder:
 - Confirm terminal font size >= 18pt and browser/Inspector zoom at 150%.
 - Keep 3 labeled terminal tabs ready: Inspector, Server, Workspace.
-- Remind attendees: Java 21+, Node 20+, and they will build in their own Spring Initializr repo using `labs/` in `mcp-demo-app` as the reference & answer key.
+- Remind attendees: Java 25 LTS+, Node 20+, and they will build in their own Spring Initializr repo using `labs/` in `mcp-demo-app` as the reference & answer key.
 -->
 
 ---
@@ -608,13 +608,14 @@ layout: two-cols-header
 
 <div v-click="1" class="forge-card forge-card-cyan !py-2.5 !px-3.5 space-y-2.5">
   <div>
-    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Keep Defaults (or Copy Offline <code>starter/</code>)</div>
+    <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Select Options (or Copy Offline <code>starter/</code>)</div>
     <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-200">
-      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Maven</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Project: Maven</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Spring Boot 4.2.0</span>
       <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Jar</span>
-      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-slate-700/80">Java 21</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Config: YAML</span>
+      <span class="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-500/40 text-amber-200">Java 25 (LTS)</span>
     </div>
     <p class="!text-[11px] !text-slate-400 !mt-1 !mb-0">Tip: Group <code>com.codemash.workshop.mcp</code> / Artifact <code>demo_server</code> matches lab snapshots verbatim — or copy <code>starter/</code> offline!</p>
   </div>
@@ -651,7 +652,7 @@ spring:
 </div>
 
 <div v-click="3" class="forge-callout mt-2.5 !py-2 !px-3 !text-xs">
-  <strong>Clean Config &amp; Least Capabilities:</strong> Delete <code>application.properties</code> when adding <code>application.yaml</code>, and disable unused <code>prompt</code>/<code>resource</code> primitives.
+  <strong>Least Capabilities:</strong> Disable unused <code>prompt</code>/<code>resource</code> primitives so the server only advertises what it implements.
 </div>
 <div v-click="4" class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
   <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> <em>(or <code>-o</code> offline)</em> → MCP Inspector → <code>http://127.0.0.1:8080/mcp</code>
@@ -659,8 +660,9 @@ spring:
 <!--
 Module 2.2 setup tour (10 mins):
 - Open https://start.spring.io together for a quick walkthrough — or let attendees on slow Wi-Fi copy `starter/` (`cp -r starter ../my-tool-forge`) which already matches `pom.xml` (Spring Boot 4.2.0 + Spring AI 2.1.0) and has `application.yaml` ready!
-- If using `start.spring.io`, recommend Group `com.codemash.workshop.mcp` / Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim (if they pick their own package, remind them to keep their own `package` line when peeking!).
-- Remind attendees using `start.spring.io` to delete `application.properties` when creating `application.yaml`.
+- `start.spring.io` remembers each user's last-used settings, so explicitly call out: Project = Maven, Language = Java, Spring Boot = 4.2.0, Packaging = Jar, Configuration = YAML, Java = 25 (current LTS).
+- Recommend Group `com.codemash.workshop.mcp` / Artifact `demo_server` so package declarations match `labs/*/solution/` verbatim (if they pick their own package, remind them to keep their own `package` line when peeking!).
+- Selecting Configuration = YAML generates `application.yaml` directly (if someone accidentally left Properties selected, have them delete `application.properties` and create `application.yaml`).
 - Plain-English `STATELESS` explanation: each HTTP POST is self-contained with no sticky SSE session — avoids Tomcat hangs and scales cleanly.
 - Start Spring Boot (`./mvnw spring-boot:run` or `./mvnw -o spring-boot:run` offline) and connect MCP Inspector over Streamable HTTP (`http://127.0.0.1:8080/mcp`).
 -->
