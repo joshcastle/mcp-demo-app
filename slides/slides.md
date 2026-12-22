@@ -603,12 +603,12 @@ layout: two-cols-header
 
 ::left::
 
-<div class="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1.5">
+<div v-click="1" class="flex items-center justify-between text-xs font-semibold text-slate-200 mb-1.5">
   <span>1. Generate Project</span>
   <a href="https://start.spring.io" target="_blank" rel="noopener" class="font-mono text-sky-300 underline decoration-sky-400/60 hover:text-sky-200">start.spring.io ↗</a>
 </div>
 
-<div class="forge-card forge-card-cyan !py-2.5 !px-3.5 space-y-2.5">
+<div v-click="1" class="forge-card forge-card-cyan !py-2.5 !px-3.5 space-y-2.5">
   <div>
     <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Keep Defaults (Customize Metadata)</div>
     <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-200">
@@ -632,7 +632,9 @@ layout: two-cols-header
 
 ::right::
 
-<div class="text-xs font-semibold text-slate-200 mb-1.5">2. Configure Streamable HTTP (<code>src/main/resources/application.yaml</code>)</div>
+<div v-click="2" class="text-xs font-semibold text-slate-200 mb-1.5">2. Configure Streamable HTTP (<code>src/main/resources/application.yaml</code>)</div>
+
+<div v-click="2">
 
 ```yaml {5-11}
 spring:
@@ -648,10 +650,12 @@ spring:
           resource: false   # enable in Module 5
 ```
 
-<div class="forge-callout mt-2.5 !py-2 !px-3 !text-xs">
+</div>
+
+<div v-click="3" class="forge-callout mt-2.5 !py-2 !px-3 !text-xs">
   <strong>Least Capabilities:</strong> Turn off <code>prompt</code> and <code>resource</code> when your server only exposes tools — don't advertise empty primitives.
 </div>
-<div class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
+<div v-click="4" class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
   <strong>Run &amp; Inspect:</strong> <code>./mvnw spring-boot:run</code> → MCP Inspector (<strong>Streamable HTTP</strong>) → <code>http://127.0.0.1:8080/mcp</code>
 </div>
 <!--
