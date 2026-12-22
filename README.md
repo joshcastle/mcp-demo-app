@@ -8,6 +8,16 @@ Presentation can be found here: [https://joshcastle.github.io/mcp-demo-app/](htt
 
 ---
 
+## Prerequisites
+
+> **Attending the workshop?** See the full **[Attendee Prerequisites & Setup Guide](PREREQUISITES.md)** for installation links, verification commands, and pre-class dependency caching steps.
+
+- **Java 21+** (project targets Java 21)
+- **Node.js 20+ & npm** *(required for MCP Inspector and rebuilding the `ui/` MCP App frontend)*
+- **Node.js 22.22+ & npm** *(for running, building, or exporting the `slides/` Slidev deck)*
+
+---
+
 ## Hands-On Workshop Labs (`labs/`)
 
 During the slides we walk through generic examples (`hello_world`, `greet_user`, `generate_random_number`, `delete_record`). Each lab below gives you the requirements to build the **Tool Forge** equivalent in your own repo, plus a cumulative `solution/` snapshot of the relevant source files so you can peek at the answers:
@@ -18,15 +28,6 @@ During the slides we walk through generic examples (`hello_world`, `greet_user`,
 - **[Lab 4: Destroy Artifact](labs/lab-04-destroy-artifact/README.md)** — `destroy_artifact(artifactId)` & spotting the Security Gap
 - **[Lab 5: MCP Safety Annotations](labs/lab-05-mcp-annotations/README.md)** — Adding `@McpTool.McpAnnotations` to all 4 tools
 
----
-
-## Prerequisites
-
-> **Attending the workshop?** See the full **[Attendee Prerequisites & Setup Guide](PREREQUISITES.md)** for installation links, verification commands, and pre-class dependency caching steps.
-
-- **Java 21+** (project targets Java 21)
-- **Node.js 20+ & npm** *(required for MCP Inspector and rebuilding the `ui/` MCP App frontend)*
-- **Node.js 22.22+ & npm** *(for running, building, or exporting the `slides/` Slidev deck)*
 
 ---
 
