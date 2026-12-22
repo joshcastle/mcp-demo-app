@@ -19,7 +19,7 @@
 | **[Node.js & npm](https://nodejs.org/en/download)** | **Node 20+** | **Node 22 LTS** (`22.22+`) | Runs the official **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** and reference MCP server (`@modelcontextprotocol/server-everything`). *(Node `22.22+` is also needed if you want to run the Slidev deck locally.)* |
 | **[Git](https://git-scm.com/downloads)** | Any recent version | Latest | Clones this reference & answer-key repository (`mcp-demo-app`) and tracks your own workshop project. |
 | **[Maven](https://maven.apache.org/download.cgi)** *(optional)* | **3.9+** | Bundled `./mvnw` wrapper | Projects from [Spring Initializr](https://start.spring.io) and this repo include the Maven Wrapper (`./mvnw` / `.\mvnw.cmd`), so a global Maven install is optional. |
-| **IDE / Code Editor** | — | **[VS Code](https://code.visualstudio.com/)** *(or [IntelliJ IDEA](https://www.jetbrains.com/idea/download/))* | Writing Java tools, editing `application.yaml`, and wiring your local MCP server in Module 4. |
+| **IDE / Code Editor** | — | **[VS Code](https://code.visualstudio.com/)** *(or [IntelliJ IDEA](https://www.jetbrains.com/idea/download/))* | Writing Java tools, editing `application.yaml`, and wiring your local MCP server in Module 5. |
 | **Web Browser** | Modern Chromium / Firefox / Safari | **[Chrome](https://www.google.com/chrome/)** or **[Edge](https://www.microsoft.com/edge)** | Renders the MCP Inspector web UI (`http://localhost:6274`). |
 
 ### Recommended VS Code Extensions *(if using VS Code)*
@@ -28,7 +28,7 @@
 
 ### Nice to Have *(Recommended for Modules 4 & 5)*
 - **An MCP-Capable AI Agent with credits/tokens to use:** e.g., **[VS Code with GitHub Copilot](https://code.visualstudio.com/docs/copilot/overview)**, **Antigravity**, **[Cline](https://cline.bot/)**, **[Cursor](https://www.cursor.com/)**, or **[Claude Desktop](https://claude.ai/download)**.
-  - *Don't have a paid AI account or restricted on a work laptop?* No problem! **Modules 1–3 require zero LLM tokens or accounts**—everything is tested deterministically using the local **MCP Inspector**, and you can pair up or follow the live demo for Modules 4–5.
+  - *Don't have a paid AI account or restricted on a work laptop?* No problem! **Modules 1–4 (Labs 1–6) require zero LLM tokens or accounts**—everything including the MCP App protocol wiring is tested deterministically in the local **MCP Inspector**, and you can pair up or follow the live demo for Module 5 (Lab 7).
 
 ---
 

@@ -9,7 +9,7 @@
 
 LLMs are notoriously bad at true randomness—if you ask a model to "roll a d20" in plain text, it often picks favorite numbers like `14` or `17` instead of rolling fairly. By exposing `roll_d20` as an MCP tool, we let Java generate a real random roll deterministically on the server.
 
-> **Looking Ahead:** For now, `roll_d20` is just a plain MCP tool returning the rolled integer (`1`–`20`). Later in **Module 5**, we will see how this exact tool can be upgraded into an interactive **MCP App** with an animated inline D20 UI!
+> **Looking Ahead:** For now, `roll_d20` is just a plain MCP tool returning the rolled integer (`1`–`20`). Later in **Module 4 ([Lab 6](../lab-06-d20-mcp-app/README.md))**, you will iteratively upgrade this exact tool into an interactive **MCP App** with an animated inline D20 UI!
 
 ---
 

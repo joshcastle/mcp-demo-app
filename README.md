@@ -27,6 +27,8 @@ During the slides we walk through generic examples (`hello_world`, `greet_user`,
 - **[Lab 3: Roll d20](labs/lab-03-roll-d20/README.md)** — Basic `roll_d20` returning a random `int` (`1`–`20`)
 - **[Lab 4: Destroy Artifact](labs/lab-04-destroy-artifact/README.md)** — `destroy_artifact(artifactId)` & spotting the Security Gap
 - **[Lab 5: MCP Safety Annotations](labs/lab-05-mcp-annotations/README.md)** — Adding `@McpTool.McpAnnotations` to all 4 tools
+- **[Lab 6: Interactive D20 MCP App](labs/lab-06-d20-mcp-app/README.md)** — Iteratively upgrading `roll_d20` into a visual `ui://` MCP App (SEP-1865)
+- **[Lab 7: Instructions, Skills & Custom Agents](labs/lab-07-instructions-skills-agents/README.md)** — Copy-paste & tweak `AGENTS.md`, `arcane-smithing` Skill, and `dungeon-master` Custom Agent
 
 
 ---

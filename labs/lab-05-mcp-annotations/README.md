@@ -60,4 +60,4 @@ We will review the full annotations table together on the next slide! You can al
 
 ---
 
-**Previous:** [← Lab 4: Destroy Artifact](../lab-04-destroy-artifact/README.md) | **Back to:** [All Labs](../README.md)
+**Previous:** [← Lab 4: Destroy Artifact](../lab-04-destroy-artifact/README.md) | **Next:** [Lab 6: Interactive D20 MCP App →](../lab-06-d20-mcp-app/README.md) | **Back to:** [All Labs](../README.md)
