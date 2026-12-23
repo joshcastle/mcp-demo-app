@@ -345,3 +345,70 @@ Point out the two complementary ways skills travel with an MCP server:
 - **Lifecycle coupling:** Moving an MCP server out of a user's global `mcp_config.json` and into a plugin ties its lifecycle to the plugin—toggling the plugin off in the **Customizations** page cleanly disables the MCP server, its tools/app, the `arcane-smithing` skill, the `dungeon-master` agent, and the `rules/AGENTS.md` policy all at once.
 - **Avoid name collisions:** Prefix plugin MCP server names (e.g., `the-tool-forge-mcp` instead of `local-mcp`) so they don't collide with other installed plugins or user configs.
 - **Zero-config discovery:** Dropping a valid plugin directory into `~/.gemini/config/plugins/` (or `.agents/plugins/`) is picked up automatically without manual registration; restart the plugin's MCP server from the **Customizations** page whenever you rebuild the JAR or HTML bundle.
+
+---
+
+## Running & Testing the Server
+
+Start the MCP server locally (listens on `http://127.0.0.1:8080/mcp`):
+
+```bash
+# macOS / Linux
+./mvnw spring-boot:run
+
+# Windows (PowerShell / CMD)
+.\mvnw.cmd spring-boot:run
+```
+
+Run the integration test suite:
+
+```bash
+# macOS / Linux
+./mvnw test
+
+# Windows (PowerShell / CMD)
+.\mvnw.cmd test
+```
+
+### Rebuilding the D20 MCP App UI (optional)
+
+If you modify `ui/src/main.ts` or `ui/index.html`, rebuild the single-file bundle (`src/main/resources/static/d20-app.html`) before restarting Spring Boot:
+
+```bash
+# Install dependencies once
+npm --prefix ui install
+
+# Bundle into src/main/resources/static/d20-app.html
+node ui/build.mjs
+```
+
+---
+
+## Connecting MCP Clients
+
+Make sure the Spring Boot server is running first (`http://127.0.0.1:8080/mcp`).
+
+### 1. MCP Inspector
+
+Launch the official [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+In the Inspector web UI:
+1. Set **Transport Type** to **Streamable HTTP**.
+2. Set **URL** to `http://127.0.0.1:8080/mcp`.
+3. Click **Connect**.
+4. Use the **Tools** tab to inspect schemas/annotations and run `welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, or `roll_d20`, and the **Resources** tab to inspect `ui://dice/d20.html`, `skill://arcane-smithing/SKILL.md`, and `skill://arcane-smithing/references/materials.md`.
+
+### 2. AI Hosts (VS Code Copilot, Claude Code, Antigravity, etc.)
+
+See **[Lab 7: Instructions, Skills & Custom Agents (`Step 0`)](labs/lab-07-instructions-skills-agents/README.md#step-0-connect-your-mcp-server--run-the-baseline-test)** for step-by-step MCP server configuration (including workspace-root `.mcp.json` for **VS Code Copilot** and **Claude Code**, Antigravity's `mcp_config.json`, and Claude Desktop's `mcp-remote` bridge) plus host-specific file paths for instructions, skills, and custom agents.
+
+Once your host is connected to `http://127.0.0.1:8080/mcp` with this repository open, try prompts such as:
+- **"Roll a d20"** — runs `roll_d20` and renders the interactive **D20 Dice Roller** MCP App inline *(or degrades cleanly to text in non-UI hosts)*.
+- **"Forge me a mithril sword for a dragon fight"** — activates the `arcane-smithing` skill (rolling a d20 first to determine the enchantment bonus, then calling `forge_weapon`).
+- **"Have the dungeon-master run a quick encounter at The Tool Forge"** — delegates to the `dungeon-master` custom agent.
+
+---
