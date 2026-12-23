@@ -153,7 +153,7 @@ spring:
 Reiterate that annotations are **advisory and untrusted**: they improve host UX, never replace server-side authorization or input validation, and must stay accurate as tool behavior changes.
 
 ### 3.2 Client Confirmation Flows & Emerging Enterprise Controls (20 mins)
-- **Client Behavior:** Show how MCP clients (VS Code, Cline, Desktop hosts) may inspect `destructiveHint` and pause execution to render an **Allow / Deny** confirmation prompt, or block the call, before invoking the tool. Do not present the hint as a guaranteed security control.
+- **Client Behavior:** Show how MCP clients (VS Code, Claude Code, Antigravity, Desktop hosts) may inspect `destructiveHint` and pause execution to render an **Allow / Deny** confirmation prompt, or block the call, before invoking the tool. Do not present the hint as a guaranteed security control.
 - **Enterprise Controls Taking Shape (Industry Direction & Take-Home Homework):** Frame this section as **possible controls and emerging patterns** shaping up across the industry—homework for attendees to investigate back at their company:
   - **Managed Settings Files:** Locking down approved `mcp.json` / client configurations via MDM or enterprise policy so unapproved servers cannot be registered.
   - **Internal Curated MCP Registries:** Vetted, signed, and versioned MCP server catalogs (preventing typosquatting and malicious package substitution).
@@ -204,23 +204,24 @@ In Antigravity (or another MCP Apps host), prompt *"Roll a d20"* against your re
 ## Module 5: Arming Agents, Reliable Steering & Plugins — Lab 7 (2:55 – 3:45 | 50 Mins)
 
 ### 5.1 Wiring the Server to an Agent Host & Baseline Test (10 mins)
-- Have attendees connect their IDE/agent host (VS Code `.vscode/mcp.json` or Antigravity `mcp_config.json`) to their running Lab 6 server (`http://127.0.0.1:8080/mcp`) — this is **Step 0** of Lab 7.
+- Have attendees connect their IDE/agent host (**VS Code Copilot** or **Claude Code** via project-root `.mcp.json`, or **Antigravity** via `mcp_config.json`) to their running Lab 6 server (`http://127.0.0.1:8080/mcp`) — this is **Step 0** of Lab 7.
+  - *Room watch-outs:* Older VS Code builds still using the legacy Local harness use `.vscode/mcp.json` (`"servers"`); Claude Code global config lives at `~/.claude.json` (next to `.claude/`, not inside it); anyone using **Claude Desktop** needs `npx -y mcp-remote http://127.0.0.1:8080/mcp --allow-http` in `claude_desktop_config.json` (documented in a collapsible tip in Lab 7 Step 0).
 - *(Fun quick win)* Let attendees with an MCP Apps-capable host try `"Roll a d20"` first to celebrate seeing their Lab 6 visual die live!
 - **Baseline Test (Tool Dilution):** Open a fresh chat and prompt *"I need gear for a dragon fight"*. Observe whether the agent skips `forge_weapon`, writes generic prose, or invents an `enchantmentBonus` without rolling `roll_d20`.
 - **Bridge to Module 2 — Layer 0 of Steering:** Point out that crisp, non-overlapping `@McpTool` and `@McpToolParam` descriptions are always **Layer 0** of steering before you add Instructions, Skills, or Custom Agents.
 
 ### 5.2 Steering Concepts & Hands-On Lab 7 ([`labs/lab-07-instructions-skills-agents`](../labs/lab-07-instructions-skills-agents/README.md)) (30 mins)
 - **Conceptual Overview (5 mins — Slide 31):** Differentiate the 3 layers before editing files:
-  - **Instruction Files** (`AGENTS.md`, `.github/copilot-instructions.md`): Short, **always-on** repo guardrails injected into every turn. Keep brief to avoid burning context tokens.
-  - **Agent Skills** (`.agents/skills/*/SKILL.md` + `references/`): Reusable multi-step workflow playbooks loaded on demand via **progressive disclosure**.
-  - **Custom Agents** (`.agents/agents/*.md`, `.github/agents/*.agent.md`): Dedicated personas with tailored system prompts and a **restricted subset of tools** to eliminate tool dilution.
+  - **Instruction Files** (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`): Short, **always-on** repo guardrails injected into every turn. Keep brief to avoid burning context tokens.
+  - **Agent Skills** (`.agents/skills/*/SKILL.md` or `.claude/skills/*/SKILL.md` + `references/`): Reusable multi-step workflow playbooks loaded on demand via **progressive disclosure**.
+  - **Custom Agents** (`.agents/agents/*.md`, `.claude/agents/*.md`, `.github/agents/*.agent.md`): Dedicated personas with tailored system prompts and a **restricted subset of tools** to eliminate tool dilution.
   - *Rule of thumb:* Universal guardrails → **Instructions**; task-specific workflows → **Skills**; scoped roles/toolboxes → **Custom Agents**.
 
 - **Hands-On Lab 7 — Copy, Paste & Tweak (25 mins — built-in time-saver tracks!):**
   Rather than typing hundreds of lines of markdown from scratch, attendees copy-paste each starter from `labs/lab-07-instructions-skills-agents/starter/`, verify the **before vs. after** impact in a fresh chat, and make **one unmistakable tweak** to feel how each layer responds:
-  1. **Part 1 — `AGENTS.md` (Always-On):** Copy `starter/AGENTS.md` → re-run *"I need gear for a dragon fight"* → tweak 1 rule (e.g., opener rule, enchantment cap, or Forge Master voice) and re-test.
-  2. **Part 2 — `arcane-smithing` Skill (Progressive Disclosure):** Copy `starter/.agents/skills/arcane-smithing/` → prompt *"Forge me a weapon for a dragon fight"* → watch it chain `welcome_to_the_forge` → `references/materials.md` → **`roll_d20` (Lab 6 visual D20 card!)** → `forge_weapon` → tweak by adding a brand-new material (e.g., `starforged-titanium`) to `materials.md` and testing!
-  3. **Part 3 — `dungeon-master` Custom Agent (Scoped Persona):** Copy `starter/.agents/agents/dungeon-master.md` *(VS Code: `.github/agents/dungeon-master.agent.md`)* → run a cursed-relic encounter → tweak the setting (e.g., Cyberpunk Neon Foundry) or add a critical loot rule while keeping the main coding agent untouched.
+  1. **Part 1 — `AGENTS.md` (Always-On):** Copy `starter/AGENTS.md` *(Claude Code also reads `CLAUDE.md` or falls back to `AGENTS.md`)* → re-run *"I need gear for a dragon fight"* → tweak 1 rule (e.g., opener rule, enchantment cap, or Forge Master voice) and re-test.
+  2. **Part 2 — `arcane-smithing` Skill (Progressive Disclosure):** Copy `starter/.agents/skills/arcane-smithing/` *(Claude Code: `.claude/skills/arcane-smithing/`)* → prompt *"Forge me a weapon for a dragon fight"* → watch it chain `welcome_to_the_forge` → `references/materials.md` → **`roll_d20` (Lab 6 visual D20 card!)** → `forge_weapon` → tweak by adding a brand-new material (e.g., `starforged-titanium`) to `materials.md` and testing!
+  3. **Part 3 — `dungeon-master` Custom Agent (Scoped Persona):** Copy `starter/.agents/agents/dungeon-master.md` *(VS Code Copilot: `.github/agents/dungeon-master.agent.md`; Claude Code: `.claude/agents/dungeon-master.md`)* → run a cursed-relic encounter → tweak the setting (e.g., Cyberpunk Neon Foundry) or add a critical loot rule while keeping the main coding agent untouched.
 
 > **Time-Compression Guide (if running short on time):**
 > - **10 mins remaining:** Do **Part 1 (`AGENTS.md` + 1 tweak)** hands-on, then live-demo Parts 2 & 3 on screen.

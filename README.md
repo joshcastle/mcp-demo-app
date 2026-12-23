@@ -86,55 +86,13 @@ In the Inspector web UI:
 3. Click **Connect**.
 4. Use the **Tools** tab to inspect schemas/annotations and run `welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, or `roll_d20`, and the **Resources** tab to inspect `ui://dice/d20.html`, `skill://arcane-smithing/SKILL.md`, and `skill://arcane-smithing/references/materials.md`.
 
-### 2. VS Code
+### 2. AI Hosts (VS Code Copilot, Claude Code, Antigravity, etc.)
 
-You can add the server at the workspace level or user level:
+See **[Lab 7: Instructions, Skills & Custom Agents (`Step 0`)](labs/lab-07-instructions-skills-agents/README.md#step-0-connect-your-mcp-server--run-the-baseline-test)** for step-by-step MCP server configuration (including workspace-root `.mcp.json` for **VS Code Copilot** and **Claude Code**, Antigravity's `mcp_config.json`, and Claude Desktop's `mcp-remote` bridge) plus host-specific file paths for instructions, skills, and custom agents.
 
-- **Workspace config:** Create `.vscode/mcp.json` in your repository root:
-
-  ```json
-  {
-    "servers": {
-      "the-tool-forge": {
-        "type": "http",
-        "url": "http://127.0.0.1:8080/mcp"
-      }
-    }
-  }
-  ```
-
-- **Or via the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):**
-  1. Run **MCP: Add Server...**
-  2. Choose **HTTP (HTTP or Server-Sent Events)**.
-  3. Enter `http://127.0.0.1:8080/mcp` and give it a server name (e.g., `the-tool-forge`).
-  4. Choose **Workspace Settings** or **User Settings**.
-
-Use **MCP: List Servers** from the Command Palette to start, stop, restart, or inspect discovered tools and logs.
-
-### 3. Antigravity
-
-Add the server to your global Antigravity MCP configuration file:
-- **macOS / Linux:** `~/.gemini/config/mcp_config.json`
-- **Windows:** `C:\Users\<username>\.gemini\config\mcp_config.json`
-- *(You can also open this file from the UI via **Customizations / MCP Servers** → **View raw config**.)*
-
-```json
-{
-  "mcpServers": {
-    "my-local-mcp": {
-      "url": "http://127.0.0.1:8080/mcp"
-    }
-  }
-}
-```
-
-Then:
-1. Open the **Customizations** tab in Antigravity and restart/refresh `my-local-mcp`.
-2. Verify all 4 tools (`welcome_to_the_forge`, `forge_weapon`, `destroy_artifact`, `roll_d20`) appear.
-3. Opening this repository as your workspace automatically discovers the `arcane-smithing` skill (`.agents/skills/arcane-smithing/`) and `dungeon-master` custom agent (`.agents/agents/dungeon-master.md`).
-4. Try prompts such as:
-   - **"Roll a d20"** — runs `roll_d20` and renders the interactive **D20 Dice Roller** MCP App inline.
-   - **"Forge me a mithril sword for a dragon fight"** — activates the `arcane-smithing` skill (rolling a d20 first to determine the enchantment bonus, then calling `forge_weapon`).
-   - **"Have the dungeon-master run a quick encounter at The Tool Forge"** — delegates to the `dungeon-master` custom agent.
+Once your host is connected to `http://127.0.0.1:8080/mcp` with this repository open, try prompts such as:
+- **"Roll a d20"** — runs `roll_d20` and renders the interactive **D20 Dice Roller** MCP App inline *(or degrades cleanly to text in non-UI hosts)*.
+- **"Forge me a mithril sword for a dragon fight"** — activates the `arcane-smithing` skill (rolling a d20 first to determine the enchantment bonus, then calling `forge_weapon`).
+- **"Have the dungeon-master run a quick encounter at The Tool Forge"** — delegates to the `dungeon-master` custom agent.
 
 ---

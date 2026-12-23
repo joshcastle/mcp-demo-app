@@ -16,11 +16,11 @@
 
 This lab uses the portable **`AGENTS.md` + `.agents/`** layout as its primary convention. If your AI host expects different file paths, map the starter files using this quick reference:
 
-| Customization Layer | Primary Layout *(Used in This Lab)* | VS Code (GitHub Copilot) | Cursor / Cline |
-| :--- | :--- | :--- | :--- |
-| **Instruction File** *(Always-On)* | `AGENTS.md` | `AGENTS.md` or `.github/copilot-instructions.md` | `.cursor/rules/*.mdc` or `.clinerules` |
-| **Agent Skill** *(On-Demand)* | `.agents/skills/arcane-smithing/SKILL.md` *(+ `references/materials.md`)* | `.agents/skills/arcane-smithing/` or `.github/skills/arcane-smithing/` | `.agents/skills/arcane-smithing/` |
-| **Custom Agent** *(Scoped Persona)* | `.agents/agents/dungeon-master.md` | `.github/agents/dungeon-master.agent.md` | Host-specific custom mode |
+| Customization Layer | Primary Layout *(Used in This Lab)* | VS Code (GitHub Copilot) | Claude Code *(VS Code Extension / CLI)* | Cursor |
+| :--- | :--- | :--- | :--- | :--- |
+| **Instruction File** *(Always-On)* | `AGENTS.md` | `AGENTS.md` or `.github/copilot-instructions.md` | `CLAUDE.md` *(or `AGENTS.md` fallback)* | `.cursor/rules/*.mdc` |
+| **Agent Skill** *(On-Demand)* | `.agents/skills/arcane-smithing/SKILL.md` *(+ `references/materials.md`)* | `.agents/skills/arcane-smithing/` or `.github/skills/arcane-smithing/` | `.claude/skills/arcane-smithing/SKILL.md` *(+ `references/materials.md`)* | `.agents/skills/arcane-smithing/` |
+| **Custom Agent** *(Scoped Persona)* | `.agents/agents/dungeon-master.md` | `.github/agents/dungeon-master.agent.md` | `.claude/agents/dungeon-master.md` | Host-specific custom mode |
 
 ---
 
@@ -30,10 +30,10 @@ Make sure your Spring Boot server from **Lab 6** is running (`./mvnw spring-boot
 
 ### 1. Register the Server in Your AI Host
 
-- **VS Code (`.vscode/mcp.json` in your project root):**
+- **VS Code (GitHub Copilot) & Claude Code *(VS Code Extension or CLI)* — `.mcp.json` in your project root:**
   ```json
   {
-    "servers": {
+    "mcpServers": {
       "the-tool-forge": {
         "type": "http",
         "url": "http://127.0.0.1:8080/mcp"
@@ -41,6 +41,9 @@ Make sure your Spring Boot server from **Lab 6** is running (`./mvnw spring-boot
     }
   }
   ```
+  - *VS Code tip:* You can also manage servers from the Command Palette via **`Chat: Open Customizations`** → **MCP Servers**. *(On an older VS Code build using the legacy Local harness? Use `.vscode/mcp.json` with a top-level `"servers"` key instead of `"mcpServers"`.)*
+  - *Claude Code tip:* If using the Claude Code CLI, you can run `claude mcp add --transport http --scope project the-tool-forge http://127.0.0.1:8080/mcp` (or add the same `"mcpServers"` entry globally in `~/.claude.json` — note that `~/.claude.json` sits in your home directory next to `.claude/`, not inside it).
+
 - **Antigravity (`~/.gemini/config/mcp_config.json` or `C:\Users\<user>\.gemini\config\mcp_config.json`):**
   ```json
   {
@@ -51,6 +54,26 @@ Make sure your Spring Boot server from **Lab 6** is running (`./mvnw spring-boot
     }
   }
   ```
+
+<details>
+<summary><strong>Using Claude Desktop instead of VS Code / Claude Code?</strong></summary>
+
+`claude_desktop_config.json` (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows) only natively launches local `stdio` child processes. To connect it to your local Streamable HTTP server, bridge it with `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "the-tool-forge": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8080/mcp", "--allow-http"]
+    }
+  }
+}
+```
+
+*(Note: Claude Desktop uses Projects/custom instructions rather than repo-scoped steering files, so VS Code Copilot, Claude Code, or Antigravity is recommended for Parts 1–3 below.)*
+
+</details>
 
 Restart/refresh the MCP connection in your host and verify all **4 tools** (`welcome_to_the_forge`, `forge_weapon`, `roll_d20`, `destroy_artifact`) are discovered.
 
@@ -75,7 +98,7 @@ I need gear for a dragon fight
 An **Instruction File** is injected into **every** turn in your workspace. Use it for short, universal rules (like tool usage policies and safety guardrails)—never dump huge playbooks here or you waste context tokens on every prompt.
 
 ### 1. Copy-Paste the Starter
-Create **`AGENTS.md`** in the root of your project *(or copy [`starter/AGENTS.md`](starter/AGENTS.md); VS Code users may alternatively use `.github/copilot-instructions.md`)*:
+Create **`AGENTS.md`** in the root of your project *(or copy [`starter/AGENTS.md`](starter/AGENTS.md); VS Code Copilot users may alternatively use `.github/copilot-instructions.md`, and Claude Code reads `CLAUDE.md` or falls back to `AGENTS.md`)*:
 
 ```markdown
 # The Tool Forge — Agent Instructions
@@ -114,7 +137,7 @@ What if you want a detailed **4-step crafting ritual** plus a **materials refere
 3. Only when materials are needed does it read `references/materials.md`.
 
 ### 1. Copy-Paste the Starter Skill
-Copy the starter folder into your project *(from [`starter/.agents/skills/arcane-smithing/`](starter/.agents/skills/arcane-smithing/))*:
+Copy the starter folder into your project *(from [`starter/.agents/skills/arcane-smithing/`](starter/.agents/skills/arcane-smithing/))* — Claude Code users should place it under **`.claude/skills/arcane-smithing/`**:
 - **`.agents/skills/arcane-smithing/SKILL.md`**
 - **`.agents/skills/arcane-smithing/references/materials.md`**
 
@@ -232,6 +255,7 @@ Make **one small edit** to prove progressive disclosure is reading your custom r
 Copy [`starter/.agents/agents/dungeon-master.md`](starter/.agents/agents/dungeon-master.md) into your project at:
 - **`.agents/agents/dungeon-master.md`** *(Antigravity / portable `.agents/` convention)*
 - *(VS Code Copilot users: copy to **`.github/agents/dungeon-master.agent.md`**)*
+- *(Claude Code users: copy to **`.claude/agents/dungeon-master.md`**)*
 
 <details>
 <summary><strong>Click to view/copy <code>.agents/agents/dungeon-master.md</code></strong></summary>
@@ -294,10 +318,10 @@ Before wrapping up, double-check the mental model you just experienced firsthand
 ## Starter Files Reference
 
 All copy-paste starter files for this lab live under [`starter/`](starter/):
-- [`starter/AGENTS.md`](starter/AGENTS.md) → `AGENTS.md` *(or `.github/copilot-instructions.md`)*
-- [`starter/.agents/skills/arcane-smithing/SKILL.md`](starter/.agents/skills/arcane-smithing/SKILL.md) → `.agents/skills/arcane-smithing/SKILL.md`
-- [`starter/.agents/skills/arcane-smithing/references/materials.md`](starter/.agents/skills/arcane-smithing/references/materials.md) → `.agents/skills/arcane-smithing/references/materials.md`
-- [`starter/.agents/agents/dungeon-master.md`](starter/.agents/agents/dungeon-master.md) → `.agents/agents/dungeon-master.md` *(or `.github/agents/dungeon-master.agent.md`)*
+- [`starter/AGENTS.md`](starter/AGENTS.md) → `AGENTS.md` *(or `CLAUDE.md` / `.github/copilot-instructions.md`)*
+- [`starter/.agents/skills/arcane-smithing/SKILL.md`](starter/.agents/skills/arcane-smithing/SKILL.md) → `.agents/skills/arcane-smithing/SKILL.md` *(or `.claude/skills/arcane-smithing/SKILL.md`)*
+- [`starter/.agents/skills/arcane-smithing/references/materials.md`](starter/.agents/skills/arcane-smithing/references/materials.md) → `.agents/skills/arcane-smithing/references/materials.md` *(or `.claude/skills/arcane-smithing/references/materials.md`)*
+- [`starter/.agents/agents/dungeon-master.md`](starter/.agents/agents/dungeon-master.md) → `.agents/agents/dungeon-master.md` *(or `.github/agents/dungeon-master.agent.md` / `.claude/agents/dungeon-master.md`)*
 
 ---
 

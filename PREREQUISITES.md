@@ -27,7 +27,7 @@
 - **[Spring Boot Extension Pack](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack)** (`vmware.vscode-boot-dev-pack`)
 
 ### Nice to Have *(Recommended for Modules 4 & 5)*
-- **An MCP-Capable AI Agent with credits/tokens to use:** e.g., **[VS Code with GitHub Copilot](https://code.visualstudio.com/docs/copilot/overview)**, **Antigravity**, **[Cline](https://cline.bot/)**, **[Cursor](https://www.cursor.com/)**, or **[Claude Desktop](https://claude.ai/download)**.
+- **An MCP-Capable AI Agent with credits/tokens to use:** e.g., **[VS Code with GitHub Copilot](https://code.visualstudio.com/docs/copilot/overview)**, **[Claude Code](https://code.claude.com/docs/en/overview)** *(VS Code extension or CLI)*, **Antigravity**, **[Cursor](https://www.cursor.com/)**, or **[Claude Desktop](https://claude.ai/download)**.
   - *Don't have a paid AI account or restricted on a work laptop?* No problem! **Modules 1–4 (Labs 1–6) require zero LLM tokens or accounts**—everything including the MCP App protocol wiring is tested deterministically in the local **MCP Inspector**, and you can pair up or follow the live demo for Module 5 (Lab 7).
 
 ---
@@ -124,5 +124,5 @@ npx.cmd -y @modelcontextprotocol/server-everything streamableHttp
 - [ ] **IDE ready** ([VS Code](https://code.visualstudio.com/) + Java & Spring Boot Extension Packs)
 - [ ] **`./mvnw test`** (or `.\mvnw.cmd test`) ran to **`BUILD SUCCESS`** (Maven dependencies cached!)
 - [ ] **`@modelcontextprotocol/inspector`** and **`@modelcontextprotocol/server-everything`** pre-cached via `npx`
-- [ ] *(Nice to have)* MCP-capable AI agent with credits/tokens ready (VS Code Copilot / Antigravity / Cline / Cursor)
+- [ ] *(Nice to have)* MCP-capable AI agent with credits/tokens ready (VS Code Copilot / Claude Code / Antigravity / Cursor)
 - [ ] Laptop charger packed!

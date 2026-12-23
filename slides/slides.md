@@ -135,7 +135,7 @@ Then click through "The Human Clipboard" (punchline: MCP is how you stop being t
   <div v-click class="forge-card forge-card-cyan !py-3 !px-4">
     <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-1">Agent Steering</div>
     <div class="text-sm font-bold text-slate-100 mb-1">Who has written custom instructions, skills, or agent files?</div>
-    <p class="!text-xs !text-slate-300 !m-0">E.g., <code>AGENTS.md</code>, <code>copilot-instructions.md</code>, or <code>.cursorrules</code>.</p>
+    <p class="!text-xs !text-slate-300 !m-0">E.g., <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>copilot-instructions.md</code>, or <code>.cursorrules</code>.</p>
   </div>
 
   <div v-click class="forge-card forge-card-violet !py-3 !px-4">
@@ -1170,7 +1170,7 @@ flowchart LR
 
 <!--
 Module 3.2 Governance Discussion (20 mins):
-- First show local client confirmation behavior (Allow / Deny prompt triggered by `destructiveHint` in VS Code / Cline / Desktop hosts — reminding everyone it's a hint, not a guarantee).
+- First show local client confirmation behavior (Allow / Deny prompt triggered by `destructiveHint` in VS Code / Claude Code / Antigravity / Desktop hosts — reminding everyone it's a hint, not a guarantee).
 - Frame the Enterprise Scaling slide as **where the industry is heading** and **possible controls to explore back at work**:
   1. Managed Settings Files (MDM)
   2. Internal Curated MCP Registries
@@ -1366,11 +1366,11 @@ layout: two-cols-header
 
 ::left::
 
-<div class="text-xs font-semibold text-slate-200 mb-1">VS Code (<code>.vscode/mcp.json</code>)</div>
+<div class="text-xs font-semibold text-slate-200 mb-1">VS Code (Copilot) &amp; Claude Code (<code>.mcp.json</code>)</div>
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "the-tool-forge": {
       "type": "http",
       "url": "http://127.0.0.1:8080/mcp"
@@ -1379,7 +1379,9 @@ layout: two-cols-header
 }
 ```
 
-<div class="text-xs font-semibold text-slate-200 mt-2.5 mb-1">Antigravity (<code>~/.gemini/config/mcp_config.json</code>)</div>
+<div class="text-[11px] text-slate-400 mt-1">Older VS Code: <code>.vscode/mcp.json</code> (<code>"servers"</code>) · Claude global: <code>~/.claude.json</code></div>
+
+<div class="text-xs font-semibold text-slate-200 mt-2 mb-1">Antigravity (<code>~/.gemini/config/mcp_config.json</code>)</div>
 
 ```json
 {
@@ -1410,7 +1412,7 @@ layout: two-cols-header
 
 <!--
 Module 5.1 (10 mins):
-Have attendees connect VS Code (`.vscode/mcp.json`) or Antigravity (`mcp_config.json`) to their running Lab 6 Spring Boot server.
+Have attendees connect VS Code Copilot or Claude Code (project-root `.mcp.json`, or legacy `.vscode/mcp.json` on older VS Code builds) or Antigravity (`mcp_config.json`) to their running Lab 6 Spring Boot server.
 Run the baseline prompt: "I need gear for a dragon fight".
 Observe whether the agent calls `forge_weapon` or just writes generic D&D advice in prose.
 Bridge Modules 2 and 5: remind the room that Layer 0 of Steering is clear `@McpTool` / `@McpToolParam` descriptions and distinct tool names — before adding `AGENTS.md`, Skills, and Custom Agents!
@@ -1433,7 +1435,7 @@ Before steering our agent, understand **what each customization is** and **why y
       <p class="!text-xs !text-slate-300 !mb-2">Short repo-wide rules injected into <strong>every</strong> prompt so the agent follows team conventions and tool policies.</p>
       <p class="!text-[11px] !text-slate-400 !m-0"><strong>Keep brief:</strong> bloated rules burn tokens on every turn.</p>
     </div>
-    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>AGENTS.md</code> · <code>copilot-instructions.md</code></div>
+    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>AGENTS.md</code> · <code>CLAUDE.md</code> · <code>copilot-instructions.md</code></div>
   </div>
 
   <div v-click class="forge-card forge-card-cyan flex flex-col justify-between !py-3 !px-3.5">
@@ -1443,7 +1445,7 @@ Before steering our agent, understand **what each customization is** and **why y
       <p class="!text-xs !text-slate-300 !mb-2">Reusable, multi-step workflows loaded via <strong>progressive disclosure</strong> — the agent reads <code>SKILL.md</code> only when the task matches.</p>
       <p class="!text-[11px] !text-slate-400 !m-0"><strong>Great for:</strong> step-by-step rituals + reference tables.</p>
     </div>
-    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>.agents/skills/*/SKILL.md</code></div>
+    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>.agents/skills/</code> · <code>.claude/skills/</code></div>
   </div>
 
   <div v-click class="forge-card forge-card-violet flex flex-col justify-between !py-3 !px-3.5">
@@ -1453,7 +1455,7 @@ Before steering our agent, understand **what each customization is** and **why y
       <p class="!text-xs !text-slate-300 !mb-2">Dedicated roles with tailored system prompts and a <strong>restricted subset of tools</strong> to eliminate tool dilution.</p>
       <p class="!text-[11px] !text-slate-400 !m-0"><strong>Great for:</strong> specialized modes &amp; safe delegation.</p>
     </div>
-    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>.agents/agents/*.md</code> · <code>*.agent.md</code></div>
+    <div class="text-[11px] font-mono text-slate-400 mt-3 pt-2 border-t border-slate-700/60"><code>.agents/agents/</code> · <code>.claude/agents/</code> · <code>*.agent.md</code></div>
   </div>
 </div>
 
@@ -1512,7 +1514,7 @@ layout: two-cols-header
 ```
 
 <div class="forge-callout forge-callout-cyan mt-2.5 !py-2 !px-3 !text-xs">
-  <strong>Host Paths &amp; Time-Saver Tracks:</strong> Uses <code>AGENTS.md</code> + <code>.agents/</code> (VS Code <code>.github/</code> mapping in README). Short on time? Complete Part 1 + tweak, then layer Parts 2 &amp; 3!
+  <strong>Host Paths &amp; Time-Saver Tracks:</strong> Uses <code>AGENTS.md</code> + <code>.agents/</code> (VS Code <code>.github/</code> &amp; Claude Code <code>.claude/</code> mappings in README). Short on time? Complete Part 1 + tweak, then layer Parts 2 &amp; 3!
 </div>
 
 <!--
