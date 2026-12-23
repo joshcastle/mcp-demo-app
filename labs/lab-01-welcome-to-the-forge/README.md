@@ -65,7 +65,7 @@ Add a method annotated with `@McpTool`:
 3. Open the **exact `http://localhost:6274/...` URL printed in your terminal** *(including any `MCP_PROXY_AUTH_TOKEN` query parameter)* if it doesn't auto open, and in the Inspector UI:
    - Set **Transport Type** to **Streamable HTTP**.
    - Set **URL** to `http://127.0.0.1:8080/mcp`.
-   - Click **Connect**.
+   - Click **Connect** (radio button slider in top right of MCP server card).
 4. Confirm the following:
    - In the JSON-RPC history, `initialize` shows `tools` enabled and does **not** advertise `prompts` or `resources`.
    - Under the **Tools** tab, click **List Tools** and verify `welcome_to_the_forge` appears with an empty input schema.

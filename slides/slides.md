@@ -759,7 +759,7 @@ public String deleteRecord(
 <div class="space-y-3 mt-1">
   <div v-click class="forge-card forge-card-emerald !py-2.5 !px-3.5">
     <div class="font-bold text-sm text-emerald-300 mb-1">Your Turn — Lab 4 (<code>labs/lab-04-destroy-artifact</code>)</div>
-    <p class="!text-xs !text-slate-300 !m-0">Add <code>destroy_artifact</code> to <code>ArsenalTools.java</code> <em>(no annotations yet)</em>, verify all 4 Forge tools in Inspector, and observe the exact same schema gap.</p>
+    <p class="!text-xs !text-slate-300 !m-0">Add <code>destroy_artifact</code> to <code>ArsenalTools.java</code>, verify all 4 Forge tools in Inspector, and observe the exact same schema gap.</p>
   </div>
 
   <div v-click class="forge-card forge-card-rose !py-2.5 !px-3.5">

@@ -18,6 +18,7 @@ const rollBtn = document.getElementById('roll-btn') as HTMLButtonElement;
 const historyEl = document.getElementById('history') as HTMLDivElement;
 
 const recentRolls: number[] = [];
+const uiRolls: number[] = [];
 const MAX_HISTORY = 8;
 
 const app = new App({ name: 'D20 Dice Roller', version: '1.0.0' }, {});
@@ -119,6 +120,71 @@ function rollLocally(): number {
   return (buf[0] % 20) + 1;
 }
 
+function getCritical(roll: number): 'success' | 'fail' | 'none' {
+  if (roll === 20) return 'success';
+  if (roll === 1) return 'fail';
+  return 'none';
+}
+
+function describeRoll(roll: number): string {
+  if (roll === 20) return '20 (Natural 20! Critical success)';
+  if (roll === 1) return '1 (Natural 1! Critical fail)';
+  return String(roll);
+}
+
+async function syncModelContext(roll: number) {
+  const caps = app.getHostCapabilities();
+  if (!caps?.updateModelContext) return;
+
+  const critical = getCritical(roll);
+  const label =
+    roll === 20
+      ? 'D20 roll: 20 (Nat 20!)'
+      : roll === 1
+        ? 'D20 roll: 1 (Nat 1!)'
+        : `D20 roll: ${roll}`;
+
+  const textLines = [`User rolled a d20 in the D20 Dice Roller UI: ${describeRoll(roll)}.`];
+  if (uiRolls.length > 1) {
+    textLines.push(`Recent UI rolls (newest first): ${uiRolls.join(', ')}.`);
+  }
+
+  const description =
+    uiRolls.length > 1
+      ? `Latest: ${describeRoll(roll)} • Recent: ${uiRolls.join(', ')}`
+      : `Rolled ${describeRoll(roll)} in the D20 Dice Roller UI`;
+
+  const params: Parameters<App['updateModelContext']>[0] = {
+    content: [
+      {
+        type: 'text',
+        text: textLines.join('\n'),
+        _meta: {
+          'com.google.antigravity/ui': {
+            label,
+            description,
+          },
+        },
+      },
+    ],
+  };
+
+  if (caps.updateModelContext.structuredContent) {
+    params.structuredContent = {
+      roll,
+      sides: 20,
+      critical,
+      recentUiRolls: [...uiRolls],
+    };
+  }
+
+  try {
+    await app.updateModelContext(params);
+  } catch (err) {
+    console.warn('Failed to update model context:', err);
+  }
+}
+
 // Register handlers BEFORE connect() so no host notification is missed.
 app.ontoolinput = () => {
   setRolling(true);
@@ -149,15 +215,18 @@ rollBtn.addEventListener('click', async () => {
   setRolling(true);
   try {
     const caps = app.getHostCapabilities();
+    let roll: number | null = null;
     if (caps?.serverTools) {
       const result = await app.callServerTool({ name: 'roll_d20', arguments: {} });
-      const roll = extractRoll(result);
-      if (roll !== null) {
-        showRoll(roll);
-        return;
-      }
+      roll = extractRoll(result);
     }
-    showRoll(rollLocally());
+    const finalRoll = roll ?? rollLocally();
+    showRoll(finalRoll);
+    uiRolls.unshift(finalRoll);
+    if (uiRolls.length > MAX_HISTORY) {
+      uiRolls.length = MAX_HISTORY;
+    }
+    await syncModelContext(finalRoll);
   } catch (err) {
     setRolling(false);
     statusEl.className = 'status error';
